@@ -226,7 +226,7 @@
 }
 
 /* ---------- Language choice: a small pill in the corner ---------- */
-.language-switch { position: fixed; right: .6rem; top: .6rem; z-index: 80; display: flex; padding: 2px; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); border-radius: 2rem; background: color-mix(in oklab, var(--maroon-deep) 78%, transparent); backdrop-filter: blur(6px); }
+.language-switch { position: fixed; right: max(.6rem, env(safe-area-inset-right)); top: max(.6rem, env(safe-area-inset-top)); z-index: 80; display: flex; padding: 2px; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); border-radius: 2rem; background: color-mix(in oklab, var(--maroon-deep) 78%, transparent); backdrop-filter: blur(6px); }
 .language-switch button { padding: .12rem .5rem; border-radius: 1.5rem; font: 600 .66rem/1.5 "Noto Sans Gujarati", sans-serif; letter-spacing: .04em; color: var(--gold-soft); }
 .language-switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--maroon-deep); }
 .invitation-language[lang="gu"] { --font-display: "Noto Serif Gujarati", serif; --font-label: "Noto Sans Gujarati", sans-serif; --font-sans: "Noto Sans Gujarati", sans-serif; font-family: var(--font-display); }
@@ -238,11 +238,11 @@
 @media (min-width: 1000px) { #celebrations ol { max-width: 70rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } #celebrations ol > li { margin: 0; } }
 
 /* ---------- Ayodhya opening ---------- */
-.ayodhya { position: relative; isolation: isolate; height: 100svh; min-height: 540px; overflow: hidden; perspective: 1400px; background: var(--night); color: var(--primary-foreground); }
+.ayodhya { position: relative; isolation: isolate; width: 100%; height: 100svh; height: 100dvh; overflow: hidden; perspective: 1400px; background: var(--night); color: var(--primary-foreground); }
 .ay-world { position: absolute; inset: -3%; transform-style: preserve-3d; }
 .ay-reference-backdrop { position: absolute; inset: -5%; width: 110%; height: 110%; object-fit: cover; filter: blur(28px) brightness(.5); }
 .ay-reference-frame { position: absolute; inset: 0; }
-.ay-reference-frame img, .ay-reference-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.ay-reference-frame img, .ay-reference-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.14); }
 .ay-reference-video { z-index: 1; }
 .ay-scene { position: absolute; inset: 0; transform-origin: var(--focus); will-change: transform, opacity; }
 .ay-scene img, .ay-scene picture, .ay-drift { display: block; width: 100%; height: 100%; }
@@ -273,7 +273,7 @@
 .ay-bloom { position: absolute; inset: -20%; z-index: 6; pointer-events: none; background: radial-gradient(circle at 50% 58%, oklch(0.99 0.03 90), color-mix(in oklab, var(--marigold) 75%, transparent) 26%, transparent 58%); }
 .ay-bloom-shrine { background: radial-gradient(circle at 50% 45%, oklch(0.995 0.02 95), oklch(0.96 0.08 88) 30%, color-mix(in oklab, var(--marigold) 60%, transparent) 50%, transparent 72%); }
 .ay-vignette { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, color-mix(in oklab, var(--night) 55%, transparent)); }
-.ay-cover, .ay-invite { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(3.2rem, 9svh) 1.25rem max(1.6rem, 6svh); }
+.ay-cover, .ay-invite { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(3.2rem, 9svh, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right), env(safe-area-inset-left)) max(1.6rem, 6svh, env(safe-area-inset-bottom)); }
 .ay-cover { justify-content: space-between; background: linear-gradient(to bottom, color-mix(in oklab, var(--night) 62%, transparent), transparent 46%, transparent 62%, color-mix(in oklab, var(--night) 78%, transparent)); }
 .ay-invite { justify-content: flex-end; gap: .35rem; background: linear-gradient(to top, color-mix(in oklab, var(--maroon-deep) 92%, transparent), color-mix(in oklab, var(--maroon-deep) 62%, transparent) 30%, transparent 58%); }
 .ay-invocation { font-size: clamp(.95rem, 2.4svh, 1.2rem); color: var(--marigold); text-shadow: 0 2px 10px var(--night); }
@@ -288,10 +288,21 @@
 @keyframes ay-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--marigold) 65%, transparent), 0 12px 34px color-mix(in oklab, var(--night) 70%, transparent); } 50% { box-shadow: 0 0 0 14px transparent, 0 12px 34px color-mix(in oklab, var(--night) 70%, transparent); } }
 .ay-button { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; margin-top: .9rem; padding: .85rem 1.9rem; border: 1px solid var(--gold-soft); border-radius: 3rem; background: linear-gradient(180deg, var(--marigold), var(--gold)); color: var(--maroon-deep); font-family: var(--font-label); font-size: .92rem; font-weight: 600; letter-spacing: .08em; animation: ay-pulse 2.4s ease-out infinite; transition: transform .3s; }
 .ay-button:hover { transform: translateY(-3px) scale(1.03); }
-.ay-skip { position: absolute; right: 1rem; bottom: 1rem; z-index: 12; padding: .35rem .9rem; border: 1px solid color-mix(in oklab, var(--gold-soft) 70%, transparent); border-radius: 2rem; background: color-mix(in oklab, var(--night) 55%, transparent); color: var(--gold-soft); font-family: var(--font-label); font-size: .72rem; letter-spacing: .08em; }
+.ay-skip { position: absolute; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 12; min-height: 44px; padding: .35rem .9rem; border: 1px solid color-mix(in oklab, var(--gold-soft) 70%, transparent); border-radius: 2rem; background: color-mix(in oklab, var(--night) 55%, transparent); color: var(--gold-soft); font-family: var(--font-label); font-size: .72rem; letter-spacing: .08em; }
 .invitation-language[lang="gu"] .ay-names { line-height: 1.5; font-size: clamp(2.2rem, min(10.5vw, 10.5svh), 5.6rem); }
 .invitation-language[lang="gu"] .ay-eyebrow { letter-spacing: .05em; }
 .invitation-language[lang="gu"] .ay-button { letter-spacing: 0; }
+.ay-cover > div, .ay-invite > * { max-width: 100%; }
+.page-surface h2, .page-surface h3, .page-surface li, .page-surface blockquote { overflow-wrap: anywhere; }
+@media (max-height: 540px) and (orientation: landscape) {
+  .ay-cover, .ay-invite { padding-top: max(2.5rem, env(safe-area-inset-top)); padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .ay-names { font-size: clamp(2rem, 9dvh, 3.5rem); }
+  .invitation-language[lang="gu"] .ay-names { font-size: clamp(1.8rem, 8dvh, 3rem); }
+  .ay-date { font-size: 1rem; }
+  .ay-invocation, .ay-eyebrow, .ay-tag { font-size: .75rem; }
+  .ay-button { margin-top: .5rem; padding: .6rem 1.3rem; font-size: .8rem; }
+  .ay-tag { margin-top: .35rem; }
+}
 
 /* ---------- Temple dressing on every page ---------- */
 .page-surface { background-image: repeating-linear-gradient(45deg, color-mix(in oklab, var(--gold) 9%, transparent) 0 1px, transparent 1px 22px), repeating-linear-gradient(-45deg, color-mix(in oklab, var(--gold) 9%, transparent) 0 1px, transparent 1px 22px), var(--gradient-page); }

@@ -104,7 +104,7 @@ export function RsvpSection() {
             <motion.form key="form" onSubmit={onSubmit} noValidate className="space-y-6" exit={{ opacity: 0 }}>
               <fieldset>
                 <legend className="label-caps text-maroon">{t("Will you join us?")}</legend>
-                <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="mt-3 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
                   {choices.map((choice) => (
                     <button
                       key={choice.title}

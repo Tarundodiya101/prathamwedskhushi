@@ -10,7 +10,7 @@ export function FamilySection() {
         <p className="font-display text-2xl font-semibold text-maroon">{family.awaiting.lead}</p>
         <ul className="mt-5 space-y-3 text-lg">
           {family.awaiting.rows.map((row) => (
-            <li key={row.join()} className="flex flex-col items-center justify-center gap-x-3 sm:flex-row">
+            <li key={row.join()} className="flex flex-col items-center justify-center gap-x-3 sm:flex-row sm:flex-wrap">
               {row.map((name, i) => (
                 <span key={name} className="flex items-center gap-3">
                   {i > 0 && <span className="hidden text-gold sm:inline" aria-hidden="true">✦</span>}

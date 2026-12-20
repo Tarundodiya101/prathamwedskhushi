@@ -26,11 +26,11 @@ export function Countdown() {
   }
 
   return (
-    <div className="flex items-start justify-center gap-2 sm:gap-4" role="timer" aria-label={t("Time until the wedding")}>
+    <div className="flex items-start justify-center gap-1 sm:gap-4" role="timer" aria-label={t("Time until the wedding")}>
       {UNITS.map((unit, i) => (
-        <div key={unit} className="flex items-start gap-2 sm:gap-4">
-          <div className="flex flex-col items-center">
-            <div className="relative flex size-16 items-center justify-center border border-gold/50 bg-card shadow-[var(--shadow-card)] sm:size-24">
+        <div key={unit} className="flex min-w-0 items-start gap-1 sm:gap-4">
+          <div className="flex min-w-0 flex-col items-center">
+            <div className="relative flex size-[clamp(2.6rem,14vw,4rem)] shrink-0 items-center justify-center border border-gold/50 bg-card shadow-[var(--shadow-card)] sm:size-24">
               <span className="absolute left-1 top-1 size-2 border-l border-t border-gold" aria-hidden="true" />
               <span className="absolute right-1 top-1 size-2 border-r border-t border-gold" aria-hidden="true" />
               <span className="absolute bottom-1 left-1 size-2 border-b border-l border-gold" aria-hidden="true" />
