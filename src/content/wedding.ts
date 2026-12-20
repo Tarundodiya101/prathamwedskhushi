@@ -2,6 +2,10 @@ import opening from "@/assets/opening.jpg.asset.json";
 import temple from "@/assets/temple.jpg.asset.json";
 import corridor from "@/assets/corridor.jpg.asset.json";
 import ganesha from "@/assets/ganesha.jpg.asset.json";
+import openingWide from "@/assets/opening-wide.jpg.asset.json";
+import templeWide from "@/assets/temple-wide.jpg.asset.json";
+import corridorWide from "@/assets/corridor-wide.jpg.asset.json";
+import ganeshaWide from "@/assets/ganesha-wide.jpg.asset.json";
 import skyline from "@/assets/skyline.webp.asset.json";
 import couple from "@/assets/couple-portrait-web.jpg.asset.json";
 import evGeet from "@/assets/ev-geet.jpg.asset.json";
@@ -38,6 +42,11 @@ export const images = {
   temple: temple.url,
   corridor: corridor.url,
   ganesha: ganesha.url,
+  /** Wide-screen versions of the four temple scenes, used on landscape screens. */
+  openingWide: openingWide.url,
+  templeWide: templeWide.url,
+  corridorWide: corridorWide.url,
+  ganeshaWide: ganeshaWide.url,
   skyline: skyline.url,
   couple: couple.url,
   coupleAlt: "Pratham and Khushi sharing a tender moment",

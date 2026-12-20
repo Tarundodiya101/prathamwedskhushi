@@ -1,7 +1,6 @@
 import { useInvitation } from "./Language";
 import { MapPin, Navigation } from "lucide-react";
-import { Crest, Divider, Reveal, Section, SectionHeading, Skyline } from "./decor";
-import { PetalCanvas } from "./PetalCanvas";
+import { Crest, Divider, Reveal, Section, SectionHeading, Skyline, Toran } from "./decor";
 
 export function JoinUsCard() {
   const { t } = useInvitation();
@@ -83,9 +82,8 @@ export function Closing() {
   const bride = couple_.bride.first ?? "The Bride";
   return (
     <footer className="page-surface relative overflow-hidden">
-      <div className="jali-border" aria-hidden="true" />
-      <PetalCanvas ambient={14} />
-      <div className="relative mx-auto max-w-3xl px-5 pt-24 text-center">
+      <Toran />
+      <div className="relative mx-auto max-w-3xl px-5 pt-36 text-center">
         <Reveal>
           <Crest className="mx-auto animate-float-slow" />
           <p className="label-caps mt-6 text-gold">{t("With Love & Gratitude")}</p>

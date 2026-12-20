@@ -42,6 +42,8 @@
   --color-saffron: var(--saffron);
   --color-ivory: var(--ivory);
   --color-night: var(--night);
+  --color-marigold: var(--marigold);
+  --color-sandstone: var(--sandstone);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -94,6 +96,8 @@
   --maroon-deep: oklch(0.27 0.1 18);
   --saffron: oklch(0.72 0.17 55);
   --night: oklch(0.2 0.05 300);
+  --marigold: oklch(0.82 0.17 82);
+  --sandstone: oklch(0.89 0.055 72);
   --background: var(--ivory);
   --foreground: oklch(0.3 0.06 25);
   --card: oklch(0.992 0.007 85);
@@ -221,72 +225,91 @@
     repeating-linear-gradient(90deg, oklch(0.3 0.12 20) 0 22px, oklch(0.46 0.18 24) 38px, oklch(0.36 0.15 21) 56px, oklch(0.27 0.11 19) 70px);
 }
 
-/* Original dimensional portrait invitation — midnight plum, burnished gold, ivory. */
-.language-switch { position: fixed; right: 1.25rem; top: 1.1rem; z-index: 80; display: flex; align-items: center; gap: .4rem; padding: .4rem .6rem; border: 1px solid var(--gold); border-radius: 2rem; background: var(--maroon-deep); box-shadow: var(--shadow-card); }
-.language-switch button { padding: .45rem .8rem; border-radius: 1.5rem; font: 600 .85rem "Noto Sans Gujarati", sans-serif; color: var(--gold-soft); }
+/* ---------- Language choice: a small pill in the corner ---------- */
+.language-switch { position: fixed; right: .6rem; top: .6rem; z-index: 80; display: flex; padding: 2px; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); border-radius: 2rem; background: color-mix(in oklab, var(--maroon-deep) 78%, transparent); backdrop-filter: blur(6px); }
+.language-switch button { padding: .12rem .5rem; border-radius: 1.5rem; font: 600 .66rem/1.5 "Noto Sans Gujarati", sans-serif; letter-spacing: .04em; color: var(--gold-soft); }
 .language-switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--maroon-deep); }
 .invitation-language[lang="gu"] { --font-display: "Noto Serif Gujarati", serif; --font-label: "Noto Sans Gujarati", sans-serif; --font-sans: "Noto Sans Gujarati", sans-serif; font-family: var(--font-display); }
 .invitation-language[lang="gu"] .label-caps { letter-spacing: .035em; font-size: .85rem; line-height: 1.9; }
 .invitation-language[lang="gu"] h2, .invitation-language[lang="gu"] h3 { line-height: 1.65; }
 .invitation-language[lang="gu"] .italic { font-style: normal; }
 .label-caps { letter-spacing: .18em; font-size: .78rem; }
-.portrait-stage { position: relative; isolation: isolate; min-height: 760px; height: 100svh; overflow: hidden; color: var(--primary-foreground); background: radial-gradient(ellipse at 80% 40%, color-mix(in oklab, var(--gold) 16%, var(--maroon-deep)), var(--night) 70%); }
-.stage-grain { position: absolute; inset: 0; opacity: .14; background-image: repeating-linear-gradient(0deg, transparent 0 3px, var(--gold) 4px, transparent 5px); pointer-events: none; }
-.stage-layout { position: relative; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; max-width: 1440px; height: 100%; margin: auto; padding: 5rem 8vw 4rem; }
-.stage-copy { text-align: center; }
-.stage-invocation { font-size: 1.15rem; color: var(--gold-soft); margin-bottom: 1.6rem; }
-.stage-eyebrow { font-family: var(--font-label); font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); }
-.stage-names { display: flex; flex-direction: column; margin: 1.5rem 0; font-family: var(--font-display); font-size: clamp(4rem,7.5vw,7.5rem); font-weight: 500; line-height: 1.1; text-shadow: 0 6px 24px var(--night); }
-.stage-amp { font-style: italic; font-size: .43em; color: var(--gold); padding: .1em 0; }
-.stage-description { font-size: 1.45rem; }
-.stage-rule { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1.5rem auto; color: var(--gold); }
-.stage-rule::before, .stage-rule::after { content: ""; width: 4rem; height: 1px; background: var(--gold); }
-.stage-date { font-size: 1.4rem; color: var(--gold-soft); }
-.stage-invite { font-size: 1.15rem; margin-top: .7rem; opacity: .9; }
-.stage-button { display: inline-flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 2rem; padding: 1rem 1.6rem; border: 1px solid var(--gold); color: var(--maroon-deep); background: var(--gold-soft); box-shadow: 0 10px 35px color-mix(in oklab,var(--night) 60%,transparent); font-family: var(--font-label); font-size: .95rem; font-weight: 600; transition: transform .3s; }
-.stage-button:hover { transform: translateY(-3px); }
-.portrait-architecture { position: relative; perspective: 1200px; width: min(100%,46svh); margin: auto; }
-.portrait-frame { position: relative; aspect-ratio: 2/3; border-radius: 48% 48% 2px 2px / 32% 32% 2px 2px; border: 5px solid var(--gold); box-shadow: 14px 18px 0 color-mix(in oklab,var(--gold) 22%,var(--maroon-deep)), 30px 38px 80px var(--night); transform-style: preserve-3d; }
-.opening-portrait { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.arch-halo { position: absolute; inset: -1.5rem; border: 1px solid color-mix(in oklab,var(--gold) 50%,transparent); border-radius: 48% 48% 0 0 / 32% 32% 0 0; box-shadow: 0 0 80px color-mix(in oklab,var(--gold) 15%,transparent); }
-.portrait-door { position: absolute; top: 0; width: 50%; height: 100%; background: linear-gradient(90deg,color-mix(in oklab,var(--maroon) 75%,var(--night)),var(--maroon-deep)); border: 1px solid var(--gold); backface-visibility: hidden; transform-style: preserve-3d; }
-.door-left { left: 0; transform-origin: left center; border-radius: 100% 0 0 0 / 32% 0 0 0; }
-.door-right { right: 0; transform-origin: right center; border-radius: 0 100% 0 0 / 0 32% 0 0; }
-.door-tracery { position: absolute; inset: 13% 12% 5%; border: 1px solid var(--gold); border-radius: 50% 50% 0 0; background-image: repeating-linear-gradient(45deg, transparent 0 22px,color-mix(in oklab,var(--gold) 25%,transparent) 23px,transparent 24px); }
-.portrait-seal { position: absolute; top: 56%; left: 50%; transform: translate(-50%,-50%); width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; background: var(--gold-soft); color: var(--maroon); border: 5px double var(--gold); box-shadow: var(--shadow-glow); }
-.portrait-caption { position: relative; margin-top: 2.3rem; text-align: center; color: var(--gold-soft); font-size: 1.15rem; }
-.stage-bottom { position: absolute; bottom: 1.4rem; left: 0; right: 0; text-align: center; color: var(--gold-soft); font-size: .85rem; display: flex; gap: 1rem; justify-content: center; }
-.stage-orbit { position: absolute; width: 65vw; height: 65vw; border: 1px solid color-mix(in oklab,var(--gold) 18%,transparent); border-radius: 50%; pointer-events: none; }
-.orbit-one { right: -28vw; top: -20vw; }.orbit-two { left: -40vw; bottom: -40vw; }
 .card-frame { border-radius: .3rem; box-shadow: 0 2px 0 var(--gold-soft), 0 8px 0 -4px var(--border), var(--shadow-card); }
-.invitation-language[lang="gu"] .stage-names { line-height: 1.5; font-size: clamp(3.7rem,6.5vw,6.5rem); }
-.invitation-language[lang="gu"] .stage-eyebrow { letter-spacing: .04em; }
-@media(min-width: 1000px) { #celebrations ol { max-width: 70rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.5rem; } #celebrations ol > li { margin: 0; } }
-@media(max-width: 700px) {
- .language-switch { top: .6rem; right: .6rem; }
- .portrait-stage { min-height: 820px; height: auto; }
- .stage-layout { display: flex; flex-direction: column-reverse; gap: 1.8rem; padding: 6rem 1.5rem 5rem; }
- .portrait-architecture { width: min(65vw,280px); }
- .portrait-caption { margin-top: 1.5rem; font-size: .95rem; }
- .stage-invocation { margin-bottom: .8rem; font-size: 1rem; }.stage-names { flex-direction: row; align-items: center; justify-content: center; gap: .6rem; font-size: 3.2rem; margin: .8rem 0; }
- .invitation-language[lang="gu"] .stage-names { font-size: 2.8rem; }
- .stage-eyebrow { font-size: .7rem; }.stage-description { font-size: 1.2rem; }.stage-rule { margin: .9rem 0; }.stage-button { margin-top: 1.2rem; }.stage-bottom { font-size: .65rem; gap: .5rem; }
+@media (min-width: 1000px) { #celebrations ol { max-width: 70rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } #celebrations ol > li { margin: 0; } }
+
+/* ---------- Ayodhya opening ---------- */
+.ayodhya { position: relative; isolation: isolate; height: 100svh; min-height: 540px; overflow: hidden; perspective: 1400px; background: var(--night); color: var(--primary-foreground); }
+.ay-world { position: absolute; inset: -3%; transform-style: preserve-3d; }
+.ay-scene { position: absolute; inset: 0; transform-origin: var(--focus); will-change: transform, opacity; }
+.ay-scene img, .ay-scene picture, .ay-drift { display: block; width: 100%; height: 100%; }
+.ay-scene img { object-fit: cover; user-select: none; }
+/* Where the camera travels to in each scene (the doorway, the arch, the idol). */
+.ay-dusk { --focus: 32% 58%; }
+.ay-temple { --focus: 50% 63%; }
+.ay-corridor { --focus: 50% 43%; }
+.ay-shrine { --focus: 50% 36%; }
+@media (orientation: landscape) {
+  .ay-dusk { --focus: 39% 62%; }
+  .ay-temple { --focus: 49.5% 63%; }
+  .ay-corridor { --focus: 49.5% 44%; }
+  .ay-shrine { --focus: 50% 42%; }
 }
-@media(max-width:700px) {
- .portrait-stage { min-height: 660px; height: 100svh; }
- .stage-layout { gap: 1rem; padding: 4.5rem 1.25rem 3rem; justify-content: center; }
- .portrait-architecture { width: min(47vw,25svh); }
- .portrait-caption { margin-top: 1rem; font-size: .8rem; }
- .stage-invocation { margin-bottom: .4rem; font-size: .85rem; }
- .stage-names { font-size: 2.9rem; margin: .3rem 0; }
- .invitation-language[lang="gu"] .stage-names { font-size: 2.4rem; line-height: 1.55; }
- .stage-description { font-size: 1rem; }.stage-rule { margin: .55rem 0; }.stage-date { font-size: 1.1rem; }.stage-invite { font-size: .9rem; margin-top: .35rem; }.stage-button { padding: .8rem 1.2rem; margin-top: .8rem; }
- .stage-bottom { bottom: .7rem; }
+@keyframes ay-drift { from { transform: scale(1); } to { transform: scale(1.09) translateY(-1.5%); } }
+.ay-drift { animation: ay-drift 16s ease-in-out infinite alternate; transform-origin: var(--focus); }
+@keyframes ay-rays { to { transform: rotate(360deg); } }
+.ay-rays { position: absolute; left: 50%; top: 18%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; background: repeating-conic-gradient(from 0deg, color-mix(in oklab, var(--marigold) 20%, transparent) 0 5deg, transparent 5deg 15deg); mask-image: radial-gradient(circle, black 4%, transparent 42%); mix-blend-mode: screen; opacity: .55; animation: ay-rays 80s linear infinite; pointer-events: none; }
+.ay-curtains { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.ay-curtain { position: absolute; top: 0; bottom: 0; width: 51%; box-shadow: inset 0 0 90px color-mix(in oklab, var(--night) 55%, transparent); }
+.ay-curtain::after { content: ""; position: absolute; top: 0; bottom: 0; width: 18px; background: radial-gradient(circle closest-side, var(--maroon) 0 30%, transparent 34%) 0 0 / 18px 18px repeat-y, linear-gradient(90deg, var(--gold), oklch(0.95 0.08 92) 50%, var(--gold)); box-shadow: 0 0 16px color-mix(in oklab, var(--night) 65%, transparent); }
+.ay-curtain-left { left: 0; transform-origin: left center; }
+.ay-curtain-left::after { right: 0; }
+.ay-curtain-right { right: 0; transform-origin: right center; }
+.ay-curtain-right::after { left: 0; }
+.ay-valance { position: absolute; inset: 0 0 auto 0; height: 13svh; border-bottom: 10px solid var(--gold); border-radius: 0 0 50% 50% / 0 0 38% 38%; box-shadow: 0 12px 30px color-mix(in oklab, var(--night) 60%, transparent); }
+.ay-bloom { position: absolute; inset: -20%; z-index: 6; pointer-events: none; background: radial-gradient(circle at 50% 58%, oklch(0.99 0.03 90), color-mix(in oklab, var(--marigold) 75%, transparent) 26%, transparent 58%); }
+.ay-bloom-shrine { background: radial-gradient(circle at 50% 45%, oklch(0.995 0.02 95), oklch(0.96 0.08 88) 30%, color-mix(in oklab, var(--marigold) 60%, transparent) 50%, transparent 72%); }
+.ay-vignette { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, color-mix(in oklab, var(--night) 55%, transparent)); }
+.ay-cover, .ay-invite { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(3.2rem, 9svh) 1.25rem max(1.6rem, 6svh); }
+.ay-cover { justify-content: space-between; background: linear-gradient(to bottom, color-mix(in oklab, var(--night) 62%, transparent), transparent 46%, transparent 62%, color-mix(in oklab, var(--night) 78%, transparent)); }
+.ay-invite { justify-content: flex-end; gap: .35rem; background: linear-gradient(to top, color-mix(in oklab, var(--maroon-deep) 92%, transparent), color-mix(in oklab, var(--maroon-deep) 62%, transparent) 30%, transparent 58%); }
+.ay-invocation { font-size: clamp(.95rem, 2.4svh, 1.2rem); color: var(--marigold); text-shadow: 0 2px 10px var(--night); }
+.ay-eyebrow { margin-top: .5rem; font-family: var(--font-label); font-size: clamp(.72rem, 1.9svh, .92rem); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-soft); text-shadow: 0 2px 10px var(--night); }
+.ay-names { margin: .2em 0 .05em; font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, min(12vw, 12.5svh), 6.5rem); line-height: 1.12; color: oklch(0.985 0.03 88); text-shadow: 0 3px 4px color-mix(in oklab, var(--maroon-deep) 85%, transparent), 0 8px 34px var(--night), 0 0 46px color-mix(in oklab, var(--saffron) 45%, transparent); }
+.ay-amp { font-style: italic; font-weight: 400; font-size: .55em; color: var(--marigold); padding: 0 .12em; }
+.ay-rule { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: .3rem auto .5rem; color: var(--marigold); font-size: .8rem; }
+.ay-rule::before, .ay-rule::after { content: ""; width: 3.5rem; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-soft)); }
+.ay-rule::after { transform: scaleX(-1); }
+.ay-date { font-size: clamp(1.05rem, 2.9svh, 1.5rem); font-weight: 600; color: var(--gold-soft); text-shadow: 0 2px 10px var(--night); }
+.ay-tag { margin-top: .8rem; font-size: clamp(.9rem, 2.3svh, 1.1rem); color: var(--primary-foreground); text-shadow: 0 2px 10px var(--night); }
+@keyframes ay-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--marigold) 65%, transparent), 0 12px 34px color-mix(in oklab, var(--night) 70%, transparent); } 50% { box-shadow: 0 0 0 14px transparent, 0 12px 34px color-mix(in oklab, var(--night) 70%, transparent); } }
+.ay-button { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; margin-top: .9rem; padding: .85rem 1.9rem; border: 1px solid var(--gold-soft); border-radius: 3rem; background: linear-gradient(180deg, var(--marigold), var(--gold)); color: var(--maroon-deep); font-family: var(--font-label); font-size: .92rem; font-weight: 600; letter-spacing: .08em; animation: ay-pulse 2.4s ease-out infinite; transition: transform .3s; }
+.ay-button:hover { transform: translateY(-3px) scale(1.03); }
+.ay-skip { position: absolute; right: 1rem; bottom: 1rem; z-index: 12; padding: .35rem .9rem; border: 1px solid color-mix(in oklab, var(--gold-soft) 70%, transparent); border-radius: 2rem; background: color-mix(in oklab, var(--night) 55%, transparent); color: var(--gold-soft); font-family: var(--font-label); font-size: .72rem; letter-spacing: .08em; }
+.invitation-language[lang="gu"] .ay-names { line-height: 1.5; font-size: clamp(2.2rem, min(10.5vw, 10.5svh), 5.6rem); }
+.invitation-language[lang="gu"] .ay-eyebrow { letter-spacing: .05em; }
+.invitation-language[lang="gu"] .ay-button { letter-spacing: 0; }
+
+/* ---------- Temple dressing on every page ---------- */
+.page-surface { background-image: repeating-linear-gradient(45deg, color-mix(in oklab, var(--gold) 9%, transparent) 0 1px, transparent 1px 22px), repeating-linear-gradient(-45deg, color-mix(in oklab, var(--gold) 9%, transparent) 0 1px, transparent 1px 22px), var(--gradient-page); }
+@keyframes toran-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.toran { --k: 1; position: absolute; inset: 0 0 auto 0; z-index: 2; display: flex; justify-content: space-between; padding: 0 4%; height: 0; pointer-events: none; }
+.toran::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 26px; border-top: 4px solid var(--gold); background: radial-gradient(circle at 50% 0, var(--maroon) 0 15px, var(--gold) 15px 17.5px, transparent 18px) 0 0 / 36px 20px repeat-x, linear-gradient(var(--maroon), var(--maroon)) 0 0 / 100% 5px no-repeat; filter: drop-shadow(0 4px 5px color-mix(in oklab, var(--maroon-deep) 35%, transparent)); }
+.toran-strand { position: relative; width: 16px; height: calc(var(--h) * var(--k)); margin-top: 12px; transform-origin: top center; animation: toran-sway 4.6s ease-in-out infinite alternate; background: radial-gradient(circle closest-side, oklch(0.93 0.13 95) 0 28%, var(--marigold) 30% 62%, var(--saffron) 64% 96%, transparent 100%) 0 0 / 16px 16px repeat-y; filter: drop-shadow(2px 3px 2px color-mix(in oklab, var(--maroon-deep) 35%, transparent)); }
+.toran-strand::after { content: ""; position: absolute; left: 50%; bottom: -15px; width: 12px; height: 15px; margin-left: -6px; border-radius: 50% 50% 35% 35% / 75% 75% 25% 25%; background: linear-gradient(90deg, var(--gold), var(--gold-soft) 45%, var(--gold)); box-shadow: 0 0 10px color-mix(in oklab, var(--marigold) 70%, transparent); }
+@media (max-width: 640px) { .toran { --k: .72; padding: 0 2%; } .toran-strand:nth-child(even) { display: none; } }
+@keyframes mandala-spin { to { rotate: 360deg; } }
+.mandala-spin { animation: mandala-spin 140s linear infinite; }
+.mandala-spin-reverse { animation: mandala-spin 180s linear infinite reverse; }
+@keyframes diya-flicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 35% { transform: scale(1.08, .94) rotate(3deg); } 70% { transform: scale(.94, 1.08) rotate(-1deg); } }
+.diya-flame { fill: var(--saffron); transform-origin: 20px 20px; animation: diya-flicker 1.3s ease-in-out infinite; }
+.diya-glow { fill: color-mix(in oklab, var(--marigold) 45%, transparent); filter: blur(5px); transform-origin: 20px 16px; animation: diya-flicker 1.9s ease-in-out infinite; }
+.heading-foil { display: block; width: min(15rem, 60%); height: 3px; margin: 1.1rem auto 0; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--gold) 20%, oklch(0.97 0.06 92) 50%, var(--gold) 80%, transparent) 0 0 / 200% 100%; animation: shimmer 3.4s linear infinite; }
+/* Carved sandstone pillars down both sides of wide screens */
+@media (min-width: 1180px) {
+  .page-surface::before, .page-surface::after { content: ""; position: absolute; top: 0; bottom: 0; width: 76px; background: linear-gradient(90deg, color-mix(in oklab, var(--maroon-deep) 34%, transparent), transparent 24%, color-mix(in oklab, white 40%, transparent) 46%, transparent 72%, color-mix(in oklab, var(--maroon-deep) 38%, transparent)), radial-gradient(ellipse 15px 27px at 50% 50%, color-mix(in oklab, var(--gold) 55%, transparent) 0 58%, transparent 62%) 0 0 / 76px 168px, radial-gradient(circle 5px at 50% 50%, color-mix(in oklab, var(--maroon) 45%, transparent) 0 90%, transparent) 0 84px / 76px 168px, repeating-linear-gradient(0deg, transparent 0 74px, color-mix(in oklab, var(--gold) 75%, transparent) 74px 77px, transparent 77px 91px, color-mix(in oklab, var(--gold) 75%, transparent) 91px 94px, transparent 94px 168px), var(--sandstone); box-shadow: 0 0 0 1px color-mix(in oklab, var(--gold) 60%, transparent), 0 0 26px color-mix(in oklab, var(--maroon-deep) 26%, transparent); }
+  .page-surface::before { left: 28px; }
+  .page-surface::after { right: 28px; }
 }
-@media(min-width:701px) and (max-height:850px) {
- .portrait-stage { min-height: 600px; }
- .stage-layout { padding-top: 4rem; padding-bottom: 3rem; gap: 3vw; }
- .stage-names { font-size: 5rem; margin: .5rem 0; }
- .invitation-language[lang="gu"] .stage-names { font-size: 4rem; line-height: 1.35; }
- .stage-invocation { margin-bottom: .7rem; }.stage-rule { margin: .8rem 0; }.stage-button { margin-top: 1.1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .ay-drift, .ay-rays, .ay-button, .toran-strand, .mandala-spin, .mandala-spin-reverse, .diya-flame, .diya-glow, .heading-foil { animation: none; }
 }

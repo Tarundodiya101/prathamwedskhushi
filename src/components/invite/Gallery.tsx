@@ -29,7 +29,7 @@ export function Gallery() {
       <SectionHeading label="Moments to Treasure" title="Gallery" />
       <div className="mt-12 columns-2 gap-3 sm:columns-3 sm:gap-4">
         {gallery.map((item, i) => (
-          <Reveal key={item.src} delay={(i % 3) * 0.08} className="mb-3 break-inside-avoid sm:mb-4">
+          <Reveal tilt key={item.src} delay={(i % 3) * 0.08} className="mb-3 break-inside-avoid sm:mb-4">
             <button
               type="button"
               onClick={() => setOpen(i)}

@@ -6,6 +6,7 @@ import { CoupleCard } from "@/components/invite/CoupleCard";
 import { Countdown } from "@/components/invite/Countdown";
 import { Crest, Divider, Reveal, Section } from "@/components/invite/decor";
 import { Entrance } from "@/components/invite/Entrance";
+import { PetalCanvas } from "@/components/invite/PetalCanvas";
 import { EventsSection } from "@/components/invite/EventsSection";
 import { FamilySection } from "@/components/invite/FamilySection";
 import { Gallery } from "@/components/invite/Gallery";
@@ -27,7 +28,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "preload", as: "image", href: images.couple, fetchPriority: "high" }],
+    links: [
+      { rel: "preload", as: "image", href: images.opening, media: "(orientation: portrait)", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: images.openingWide, media: "(orientation: landscape)", fetchPriority: "high" },
+    ],
   }),
   component: () => <InvitationLanguageProvider><Index /></InvitationLanguageProvider>,
 });
@@ -60,6 +64,8 @@ function Index() {
 
   return (
     <main>
+      {/* Rose petals drift over every page of the invitation, from the opening to the closing. */}
+      <PetalCanvas ambient={30} className="fixed z-40 h-screen w-screen" />
       <Entrance onOpened={onOpened} />
 
       <div inert={!opened} aria-hidden={!opened}>

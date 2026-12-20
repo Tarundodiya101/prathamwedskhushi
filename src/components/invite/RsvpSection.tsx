@@ -70,7 +70,7 @@ export function RsvpSection() {
     <Section id="rsvp" border>
       <SectionHeading label="Kindly Respond" title="RSVP" />
       <Reveal className="mx-auto mt-5 max-w-md text-center text-lg italic text-muted-foreground">
-        Your presence would make our celebration complete. Please let us know if you can join us.
+        {t("Your presence would make our celebration complete. Please let us know if you can join us.")}
       </Reveal>
 
       <Reveal className="card-frame mx-auto mt-10 max-w-xl px-5 py-9 sm:px-9">

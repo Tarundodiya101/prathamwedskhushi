@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Languages } from "lucide-react";
 import { blessings, couple_, defaultLanguage, events, family, gallery, images, localizeInvitation, notes, translateInvitation, venue, weddingDateLong, weddingDay, type InvitationLanguage } from "@/content/wedding";
 
 const LanguageContext = createContext<InvitationLanguage>(defaultLanguage);
@@ -11,9 +10,8 @@ export function InvitationLanguageProvider({ children }: { children: ReactNode }
     <LanguageContext.Provider value={language}>
       <div className="invitation-language" lang={language}>
         <div className="language-switch" role="group" aria-label="Invitation language">
-          <Languages className="size-4 text-gold-soft" aria-hidden="true" />
-          <button type="button" aria-pressed={language === "gu"} onClick={() => setLanguage("gu")}>ગુજરાતી</button>
-          <button type="button" aria-pressed={language === "en"} onClick={() => setLanguage("en")}>English</button>
+          <button type="button" aria-label="ગુજરાતી" aria-pressed={language === "gu"} onClick={() => setLanguage("gu")}>ગુજ</button>
+          <button type="button" aria-label="English" aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
         </div>
         {children}
       </div>

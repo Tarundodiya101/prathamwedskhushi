@@ -12,6 +12,7 @@ interface Petal {
   color: string;
   phase: number;
   ambient: boolean;
+  depth: number;
 }
 
 const ROSE = ["#c8102e", "#e23a4e", "#a50d24", "#f0627a"];
@@ -20,6 +21,47 @@ const FESTIVE = [...ROSE, "#f6a21c", "#ffcf4a", "#f47b20"];
 function rand(min: number, max: number) {
   return min + Math.random() * (max - min);
 }
+/** Pre-rendered rose petal: curled, shaded and veined, so it reads as a real petal rather than a flat dot. */
+const sprites = new Map<string, HTMLCanvasElement>();
+function sprite(color: string): HTMLCanvasElement {
+  const cached = sprites.get(color);
+  if (cached) return cached;
+  const c = document.createElement("canvas");
+  c.width = 64;
+  c.height = 64;
+  const g = c.getContext("2d");
+  if (g) {
+    g.translate(32, 32);
+    g.beginPath();
+    g.moveTo(0, 28);
+    g.bezierCurveTo(-30, 12, -26, -24, -6, -26);
+    g.bezierCurveTo(-2, -27, -1, -22, 0, -20);
+    g.bezierCurveTo(1, -22, 2, -27, 6, -26);
+    g.bezierCurveTo(26, -24, 30, 12, 0, 28);
+    g.closePath();
+    const fill = g.createRadialGradient(-6, 8, 2, 0, 0, 34);
+    fill.addColorStop(0, "#ffd9df");
+    fill.addColorStop(0.28, color);
+    fill.addColorStop(1, "#5d0616");
+    g.fillStyle = fill;
+    g.fill();
+    g.strokeStyle = "rgba(90,5,20,0.35)";
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(0, 26);
+    g.quadraticCurveTo(-3, 4, 0, -18);
+    g.stroke();
+    g.strokeStyle = "rgba(255,255,255,0.28)";
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(-16, -8);
+    g.quadraticCurveTo(-20, 6, -8, 18);
+    g.stroke();
+  }
+  sprites.set(color, c);
+  return c;
+}
+
 function pick(list: string[]) {
   return list[Math.floor(Math.random() * list.length)] ?? "#c8102e";
 }
@@ -70,18 +112,24 @@ export function PetalCanvas({
     const spawnAmbient = (anywhere: boolean): Petal => ({
       x: rand(0, size.current.w),
       y: anywhere ? rand(0, size.current.h) : -20,
-      vx: rand(-12, 12),
-      vy: rand(22, 55),
+      vx: rand(-14, 14),
+      vy: rand(26, 60),
       rot: rand(0, Math.PI * 2),
       vr: rand(-1.2, 1.2),
       size: rand(7, 15),
       color: pick(palette),
       phase: rand(0, Math.PI * 2),
       ambient: true,
+      depth: 1,
     });
+    const withDepth = (p: Petal): Petal => {
+      const depth = rand(0.45, 1.35);
+      return { ...p, depth, size: p.size * depth, vy: p.vy * depth };
+    };
 
     petals.current = petals.current.filter((p) => !p.ambient);
-    for (let i = 0; i < ambient; i++) petals.current.push(spawnAmbient(true));
+    const count = Math.round(ambient * (size.current.w < 640 ? 0.6 : 1));
+    for (let i = 0; i < count; i++) petals.current.push(withDepth(spawnAmbient(true)));
 
     const draw = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
@@ -97,21 +145,18 @@ export function PetalCanvas({
         p.y += p.vy * dt;
         p.rot += p.vr * dt;
         if (p.y > h + 30 || p.x < -40 || p.x > w + 40) {
-          if (p.ambient) next.push(spawnAmbient(false));
+          if (p.ambient) next.push(withDepth(spawnAmbient(false)));
           continue;
         }
         next.push(p);
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(p.phase)));
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = 0.9;
-        ctx.beginPath();
-        ctx.moveTo(0, -p.size);
-        ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.5, p.size * 0.7, p.size * 0.7, 0, p.size);
-        ctx.bezierCurveTo(-p.size * 0.7, p.size * 0.7, -p.size * 0.9, -p.size * 0.5, 0, -p.size);
-        ctx.fill();
+        // Tumbling: the petal flips over on two axes as it falls.
+        ctx.scale(0.35 + 0.65 * Math.abs(Math.sin(p.phase * 0.7)), 0.3 + 0.7 * Math.abs(Math.cos(p.phase)));
+        ctx.globalAlpha = Math.min(1, 0.45 + p.depth * 0.5);
+        const d = p.size * 2.2;
+        ctx.drawImage(sprite(p.color), -d / 2, -d / 2, d, d);
         ctx.restore();
       }
       petals.current = next;
@@ -162,6 +207,7 @@ export function PetalCanvas({
         color: pick(palette),
         phase: rand(0, Math.PI * 2),
         ambient: false,
+        depth: rand(0.7, 1.3),
       });
     }
     wake.current();

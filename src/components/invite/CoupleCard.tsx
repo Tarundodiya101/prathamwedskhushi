@@ -37,7 +37,7 @@ function PersonBlock({ label, person, relation }: { label: string; person: Perso
 export function CoupleCard() {
   const { couple_, images, t } = useInvitation();
   return (
-    <Reveal>
+    <Reveal tilt>
       <article className="card-frame relative mx-auto max-w-md overflow-hidden">
         <Crest className="absolute left-4 top-4 h-5 w-7" />
         <Crest className="absolute right-4 top-4 h-5 w-7" />

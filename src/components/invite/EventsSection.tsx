@@ -10,7 +10,7 @@ export function EventsSection() {
       <ol className="mx-auto mt-12 max-w-md space-y-10">
         {events.map((event) => (
           <li key={event.id}>
-            <Reveal>
+            <Reveal tilt>
               <article className="card-frame group overflow-hidden">
                 <div className="overflow-hidden">
                   <img
