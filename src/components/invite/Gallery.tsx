@@ -1,11 +1,12 @@
+import { useInvitation } from "./Language";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { gallery } from "@/content/wedding";
 import { Reveal, Section, SectionHeading } from "./decor";
 
 export function Gallery() {
+  const { gallery, t } = useInvitation();
   const [open, setOpen] = useState<number | null>(null);
   const count = gallery.length;
   const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + count) % count));
@@ -32,7 +33,7 @@ export function Gallery() {
             <button
               type="button"
               onClick={() => setOpen(i)}
-              aria-label={`Enlarge: ${item.alt}`}
+              aria-label={`${t("Enlarge")}: ${item.alt}`}
               className="card-frame group block w-full overflow-hidden p-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
             >
               <span className="block overflow-hidden">
@@ -50,7 +51,7 @@ export function Gallery() {
 
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-[min(92vw,56rem)] border-gold/50 bg-maroon-deep p-2 text-primary-foreground sm:p-3">
-          <DialogTitle className="sr-only">Photo {open === null ? "" : open + 1} of {count}</DialogTitle>
+          <DialogTitle className="sr-only">{t("Photo")} {open === null ? "" : open + 1} {t("of")} {count}</DialogTitle>
           <DialogDescription className="sr-only">{current?.alt ?? ""}</DialogDescription>
           <div className="relative flex items-center justify-center">
             <AnimatePresence mode="wait">
@@ -70,7 +71,7 @@ export function Gallery() {
             <button
               type="button"
               onClick={() => step(-1)}
-              aria-label="Previous photo"
+              aria-label={t("Previous photo")}
               className="absolute left-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-night/60 text-gold-soft hover:bg-night"
             >
               <ChevronLeft className="size-5" />
@@ -78,7 +79,7 @@ export function Gallery() {
             <button
               type="button"
               onClick={() => step(1)}
-              aria-label="Next photo"
+              aria-label={t("Next photo")}
               className="absolute right-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-night/60 text-gold-soft hover:bg-night"
             >
               <ChevronRight className="size-5" />

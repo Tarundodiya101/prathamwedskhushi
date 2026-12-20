@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { timeUntil } from "@/lib/countdown";
 import { rsvpSchema } from "@/lib/rsvp-schema";
-import { weddingMoment } from "@/content/wedding";
+import { defaultLanguage, translateInvitation, localizeInvitation, couple_, weddingMoment } from "@/content/wedding";
 
 const base = { guestName: "Asha Patel", phone: "", attending: true, guestCount: 2, message: "" };
 
@@ -35,5 +35,18 @@ describe("countdown", () => {
   });
   it("is done once the moment has passed", () => {
     expect(timeUntil(weddingMoment, Date.UTC(2027, 0, 25)).done).toBe(true);
+  });
+});
+
+describe("invitation languages", () => {
+  it("opens in Gujarati by default", () => { expect(defaultLanguage).toBe("gu"); });
+  it("switches supplied names without changing missing family details", () => {
+    expect(localizeInvitation(couple_, "gu").groom.name).toBe("પ્રથમ મિલનભાઈ કરેલિયા");
+    expect(localizeInvitation(couple_, "gu").groom.mother).toBeNull();
+    expect(localizeInvitation(couple_, "en").groom.name).toBe("Pratham Milanbhai Kareliya");
+  });
+  it("translates the invitation action while keeping English available", () => {
+    expect(translateInvitation("Open Invitation", "gu")).toBe("આમંત્રણ ખોલો");
+    expect(translateInvitation("Open Invitation", "en")).toBe("Open Invitation");
   });
 });

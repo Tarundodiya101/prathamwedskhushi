@@ -1,7 +1,8 @@
-import { family } from "@/content/wedding";
+import { useInvitation } from "./Language";
 import { Divider, Reveal, Section, SectionHeading } from "./decor";
 
 export function FamilySection() {
+  const { family, t } = useInvitation();
   return (
     <Section id="family" border>
       <SectionHeading label="With Love From Our Family" title={family.awaiting.title} />
@@ -36,7 +37,7 @@ export function FamilySection() {
       </div>
 
       <Reveal className="mx-auto mt-14 max-w-xl text-center">
-        <p className="label-caps text-gold">Tahuko · A Sweet Little Call</p>
+        <p className="label-caps text-gold">{t("Tahuko \u00b7 A Sweet Little Call")}</p>
         <div className="mt-6 space-y-6">
           {family.tahuko.map((verse) => (
             <blockquote key={verse.lines[0]} className="font-display text-2xl italic leading-snug text-maroon">

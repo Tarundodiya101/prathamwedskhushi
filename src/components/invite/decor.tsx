@@ -1,3 +1,4 @@
+import { useInvitation } from "./Language";
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -94,10 +95,11 @@ export function Reveal({
 }
 
 export function SectionHeading({ label, title, className }: { label: string; title: string; className?: string }) {
+  const { t } = useInvitation();
   return (
     <Reveal className={cn("text-center", className)}>
-      <p className="label-caps text-gold">{label}</p>
-      <h2 className="mt-3 font-display text-4xl font-medium text-maroon sm:text-5xl">{title}</h2>
+      <p className="label-caps text-gold">{t(label)}</p>
+      <h2 className="mt-3 font-display text-4xl font-medium text-maroon sm:text-5xl">{t(title)}</h2>
     </Reveal>
   );
 }

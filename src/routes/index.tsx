@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { blessings, couple_, images, venue, weddingDateLong } from "@/content/wedding";
+import { couple_, images, venue } from "@/content/wedding";
+import { InvitationLanguageProvider, useInvitation } from "@/components/invite/Language";
 import { CoupleCard } from "@/components/invite/CoupleCard";
 import { Countdown } from "@/components/invite/Countdown";
 import { Crest, Divider, Reveal, Section } from "@/components/invite/decor";
@@ -26,9 +27,9 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "preload", as: "image", href: images.opening, fetchPriority: "high" }],
+    links: [{ rel: "preload", as: "image", href: images.couple, fetchPriority: "high" }],
   }),
-  component: Index,
+  component: () => <InvitationLanguageProvider><Index /></InvitationLanguageProvider>,
 });
 
 const calendarUrl =
@@ -39,6 +40,7 @@ const calendarUrl =
   `&details=${encodeURIComponent("Hast Melap at 8:00 PM. Jaan Aagman and dinner from 7:00 PM.")}`;
 
 function Index() {
+  const { blessings, weddingDateLong, t } = useInvitation();
   const [opened, setOpened] = useState(false);
   const onOpened = useCallback(() => setOpened(true), []);
 
@@ -70,7 +72,7 @@ function Index() {
                 <p key={line}>{line}</p>
               ))}
             </div>
-            <p className="label-caps mt-9 text-gold">With the divine blessings of</p>
+            <p className="label-caps mt-9 text-gold">{t("With the divine blessings of")}</p>
             <ul className="mx-auto mt-4 flex max-w-xl flex-wrap justify-center gap-x-5 gap-y-1 text-lg text-maroon">
               {blessings.deities.map((name) => (
                 <li key={name} className="whitespace-nowrap">
@@ -82,7 +84,7 @@ function Index() {
           </Reveal>
 
           <Reveal className="mt-16">
-            <p className="label-caps mb-7 text-center text-maroon">Until Two Souls Become One</p>
+            <p className="label-caps mb-7 text-center text-maroon">{t("Until Two Souls Become One")}</p>
             <Countdown />
           </Reveal>
 
@@ -93,9 +95,9 @@ function Index() {
 
         <Section id="couple" skyline>
           <Reveal className="mb-10 text-center">
-            <p className="label-caps text-gold">Together With Their Families</p>
+            <p className="label-caps text-gold">{t("Together With Their Families")}</p>
             <p className="mx-auto mt-4 max-w-md text-xl italic text-muted-foreground">
-              request the honour of your presence at the wedding ceremony on {weddingDateLong}
+              {t("request the honour of your presence at the wedding ceremony on")} {weddingDateLong}
             </p>
           </Reveal>
           <CoupleCard />

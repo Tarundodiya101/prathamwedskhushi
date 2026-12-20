@@ -1,3 +1,4 @@
+import { useInvitation } from "./Language";
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -15,6 +16,7 @@ const field =
   "h-12 rounded-none border-gold/50 bg-background/60 text-lg md:text-lg placeholder:italic placeholder:text-muted-foreground/70 focus-visible:ring-gold";
 
 export function RsvpSection() {
+  const { t } = useInvitation();
   const send = useServerFn(submitRsvp);
   const [attending, setAttending] = useState<boolean | null>(null);
   const [guestName, setGuestName] = useState("");
@@ -60,8 +62,8 @@ export function RsvpSection() {
   };
 
   const choices = [
-    { value: true, title: "Joyfully Accept", sub: "Can't wait to be there" },
-    { value: false, title: "Regretfully Decline", sub: "Will be there in spirit" },
+    { value: true, title: t("Joyfully Accept"), sub: t("Can't wait to be there") },
+    { value: false, title: t("Regretfully Decline"), sub: t("Will be there in spirit") },
   ];
 
   return (
@@ -91,17 +93,17 @@ export function RsvpSection() {
                 <Heart className="size-7 fill-current" aria-hidden="true" />
               </motion.div>
               <Crest className="mx-auto mt-6" />
-              <h3 className="mt-3 font-display text-4xl font-medium text-maroon">Thank you, {sent.name}</h3>
+              <h3 className="mt-3 font-display text-4xl font-medium text-maroon">{t("Thank you,")} {sent.name}</h3>
               <p className="mx-auto mt-3 max-w-sm text-xl italic text-muted-foreground">
-                {sent.attending
+                {t(sent.attending
                   ? "Your reply has reached us. We look forward to welcoming you with love."
-                  : "Your reply has reached us. You will be missed, and your blessings mean the world to us."}
+                  : "Your reply has reached us. You will be missed, and your blessings mean the world to us.")}
               </p>
             </motion.div>
           ) : (
             <motion.form key="form" onSubmit={onSubmit} noValidate className="space-y-6" exit={{ opacity: 0 }}>
               <fieldset>
-                <legend className="label-caps text-maroon">Will you join us?</legend>
+                <legend className="label-caps text-maroon">{t("Will you join us?")}</legend>
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   {choices.map((choice) => (
                     <button
@@ -124,11 +126,11 @@ export function RsvpSection() {
                     </button>
                   ))}
                 </div>
-                {errors["attending"] && <p className="mt-2 text-base text-destructive">{errors["attending"]}</p>}
+                {errors["attending"] && <p className="mt-2 text-base text-destructive">{t(errors["attending"] ?? "")}</p>}
               </fieldset>
 
               <div>
-                <Label htmlFor="rsvp-name" className="label-caps text-maroon">Your Name</Label>
+                <Label htmlFor="rsvp-name" className="label-caps text-maroon">{t("Your Name")}</Label>
                 <Input
                   id="rsvp-name"
                   value={guestName}
@@ -136,39 +138,39 @@ export function RsvpSection() {
                     setGuestName(e.target.value);
                     setErrors(({ guestName: _g, ...rest }) => rest);
                   }}
-                  placeholder="Full name"
+                  placeholder={t("Full name")}
                   autoComplete="name"
                   maxLength={100}
                   aria-invalid={Boolean(errors["guestName"])}
                   className={cn(field, "mt-2")}
                 />
-                {errors["guestName"] && <p className="mt-1 text-base text-destructive">{errors["guestName"]}</p>}
+                {errors["guestName"] && <p className="mt-1 text-base text-destructive">{t(errors["guestName"] ?? "")}</p>}
               </div>
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="rsvp-phone" className="label-caps text-maroon">Phone (optional)</Label>
+                  <Label htmlFor="rsvp-phone" className="label-caps text-maroon">{t("Phone (optional)")}</Label>
                   <Input
                     id="rsvp-phone"
                     type="tel"
                     inputMode="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Mobile number"
+                    placeholder={t("Mobile number")}
                     autoComplete="tel"
                     maxLength={20}
                     aria-invalid={Boolean(errors["phone"])}
                     className={cn(field, "mt-2")}
                   />
-                  {errors["phone"] && <p className="mt-1 text-base text-destructive">{errors["phone"]}</p>}
+                  {errors["phone"] && <p className="mt-1 text-base text-destructive">{t(errors["phone"] ?? "")}</p>}
                 </div>
                 {attending !== false && (
                   <div>
-                    <span id="rsvp-guests-label" className="label-caps text-maroon">Number of Guests</span>
+                    <span id="rsvp-guests-label" className="label-caps text-maroon">{t("Number of Guests")}</span>
                     <div className="mt-2 flex h-12 items-center border border-gold/50 bg-background/60" role="group" aria-labelledby="rsvp-guests-label">
                       <button
                         type="button"
-                        aria-label="Fewer guests"
+                        aria-label={t("Fewer guests")}
                         disabled={guestCount <= 1}
                         onClick={() => setGuestCount((n) => Math.max(1, n - 1))}
                         className="flex h-full w-12 items-center justify-center text-maroon hover:bg-accent disabled:opacity-30"
@@ -180,7 +182,7 @@ export function RsvpSection() {
                       </output>
                       <button
                         type="button"
-                        aria-label="More guests"
+                        aria-label={t("More guests")}
                         disabled={guestCount >= MAX_GUESTS}
                         onClick={() => setGuestCount((n) => Math.min(MAX_GUESTS, n + 1))}
                         className="flex h-full w-12 items-center justify-center text-maroon hover:bg-accent disabled:opacity-30"
@@ -188,28 +190,28 @@ export function RsvpSection() {
                         <Plus className="size-4" />
                       </button>
                     </div>
-                    {errors["guestCount"] && <p className="mt-1 text-base text-destructive">{errors["guestCount"]}</p>}
+                    {errors["guestCount"] && <p className="mt-1 text-base text-destructive">{t(errors["guestCount"] ?? "")}</p>}
                   </div>
                 )}
               </div>
 
               <div>
-                <Label htmlFor="rsvp-message" className="label-caps text-maroon">Message (optional)</Label>
+                <Label htmlFor="rsvp-message" className="label-caps text-maroon">{t("Message (optional)")}</Label>
                 <Textarea
                   id="rsvp-message"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="A little note for the couple"
+                  placeholder={t("A little note for the couple")}
                   maxLength={500}
                   rows={3}
                   className={cn(field, "mt-2 h-auto py-3")}
                 />
-                {errors["message"] && <p className="mt-1 text-base text-destructive">{errors["message"]}</p>}
+                {errors["message"] && <p className="mt-1 text-base text-destructive">{t(errors["message"] ?? "")}</p>}
               </div>
 
               {errors["form"] && (
                 <p role="alert" className="border border-destructive/40 bg-destructive/5 px-4 py-3 text-center text-base text-destructive">
-                  {errors["form"]}
+                  {t(errors["form"] ?? "")}
                 </p>
               )}
 
@@ -219,7 +221,7 @@ export function RsvpSection() {
                 className="label-caps flex w-full items-center justify-center gap-3 bg-maroon px-6 py-4 text-[0.8rem] font-semibold text-primary-foreground transition hover:bg-maroon-deep disabled:opacity-70"
               >
                 {mutation.isPending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
-                {mutation.isPending ? "Sending" : "Send RSVP"}
+                {t(mutation.isPending ? "Sending" : "Send RSVP")}
               </button>
             </motion.form>
           )}

@@ -1,37 +1,41 @@
-import { couple_, images, type Person } from "@/content/wedding";
+import { useInvitation } from "./Language";
+import type { Person } from "@/content/wedding";
 import { Crest, Reveal } from "./decor";
 
 function Awaited({ children }: { children: string }) {
+  const { t } = useInvitation();
   return (
     <span className="inline-block border border-dashed border-gold/70 px-3 py-0.5 text-base italic text-muted-foreground">
-      {children} — to be announced
+      {t(children)} — {t("to be announced")}
     </span>
   );
 }
 
 function PersonBlock({ label, person, relation }: { label: string; person: Person; relation: string }) {
+  const { t } = useInvitation();
   return (
     <div className="text-center">
-      <p className="label-caps text-gold">{label}</p>
+      <p className="label-caps text-gold">{t(label)}</p>
       <h3 className="mt-3 font-display text-4xl font-medium leading-tight text-maroon sm:text-5xl">
-        {person.name ?? <Awaited>Name</Awaited>}
+        {person.name ?? <Awaited>{t("Name")}</Awaited>}
       </h3>
       <div className="mt-4 space-y-1.5 text-lg text-foreground">
         <p>
-          <span className="italic text-muted-foreground">{relation} </span>
-          {person.mother ?? <Awaited>Mother's name</Awaited>}
+          <span className="italic text-muted-foreground">{t(relation)} </span>
+          {person.mother ?? <Awaited>{t("Mother's name")}</Awaited>}
         </p>
         <p className="text-gold" aria-hidden="true">
           &amp;
         </p>
-        <p>{person.father ?? <Awaited>Father's name</Awaited>}</p>
-        <p className="label-caps pt-2 text-muted-foreground">{person.place ?? "Native place — to be announced"}</p>
+        <p>{person.father ?? <Awaited>{t("Father's name")}</Awaited>}</p>
+        <p className="label-caps pt-2 text-muted-foreground">{person.place ?? t("Native place — to be announced")}</p>
       </div>
     </div>
   );
 }
 
 export function CoupleCard() {
+  const { couple_, images, t } = useInvitation();
   return (
     <Reveal>
       <article className="card-frame relative mx-auto max-w-md overflow-hidden">
@@ -45,7 +49,7 @@ export function CoupleCard() {
             <span className="h-px flex-1 bg-gold/50" />
           </div>
           <PersonBlock label="The Bride To Be" person={couple_.bride} relation="D/o" />
-          <p className="mt-9 text-center font-display text-xl italic text-maroon">May all be happy and blessed</p>
+          <p className="mt-9 text-center font-display text-xl italic text-maroon">{t("May all be happy and blessed")}</p>
         </div>
         <div className="relative">
           <img

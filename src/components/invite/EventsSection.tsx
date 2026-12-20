@@ -1,8 +1,9 @@
+import { useInvitation } from "./Language";
 import { Clock, MapPin } from "lucide-react";
-import { events, notes } from "@/content/wedding";
 import { Crest, Reveal, Section, SectionHeading } from "./decor";
 
 export function EventsSection() {
+  const { events, notes, t } = useInvitation();
   return (
     <Section id="celebrations" skyline>
       <SectionHeading label="Join Us in Celebration" title="The Celebrations" />
@@ -42,7 +43,7 @@ export function EventsSection() {
         ))}
       </ol>
       <Reveal className="mx-auto mt-12 max-w-md space-y-2 text-center">
-        <p className="label-caps text-gold">Kindly Note</p>
+        <p className="label-caps text-gold">{t("Kindly Note")}</p>
         {notes.map((note) => (
           <p key={note} className="text-lg italic text-foreground">
             {note}

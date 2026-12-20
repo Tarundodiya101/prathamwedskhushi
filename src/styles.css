@@ -220,3 +220,73 @@
     linear-gradient(to bottom, color-mix(in oklab, var(--night) 35%, transparent), transparent 30%, color-mix(in oklab, var(--night) 45%, transparent)),
     repeating-linear-gradient(90deg, oklch(0.3 0.12 20) 0 22px, oklch(0.46 0.18 24) 38px, oklch(0.36 0.15 21) 56px, oklch(0.27 0.11 19) 70px);
 }
+
+/* Original dimensional portrait invitation — midnight plum, burnished gold, ivory. */
+.language-switch { position: fixed; right: 1.25rem; top: 1.1rem; z-index: 80; display: flex; align-items: center; gap: .4rem; padding: .4rem .6rem; border: 1px solid var(--gold); border-radius: 2rem; background: var(--maroon-deep); box-shadow: var(--shadow-card); }
+.language-switch button { padding: .45rem .8rem; border-radius: 1.5rem; font: 600 .85rem "Noto Sans Gujarati", sans-serif; color: var(--gold-soft); }
+.language-switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--maroon-deep); }
+.invitation-language[lang="gu"] { --font-display: "Noto Serif Gujarati", serif; --font-label: "Noto Sans Gujarati", sans-serif; --font-sans: "Noto Sans Gujarati", sans-serif; font-family: var(--font-display); }
+.invitation-language[lang="gu"] .label-caps { letter-spacing: .035em; font-size: .85rem; line-height: 1.9; }
+.invitation-language[lang="gu"] h2, .invitation-language[lang="gu"] h3 { line-height: 1.65; }
+.invitation-language[lang="gu"] .italic { font-style: normal; }
+.label-caps { letter-spacing: .18em; font-size: .78rem; }
+.portrait-stage { position: relative; isolation: isolate; min-height: 760px; height: 100svh; overflow: hidden; color: var(--primary-foreground); background: radial-gradient(ellipse at 80% 40%, color-mix(in oklab, var(--gold) 16%, var(--maroon-deep)), var(--night) 70%); }
+.stage-grain { position: absolute; inset: 0; opacity: .14; background-image: repeating-linear-gradient(0deg, transparent 0 3px, var(--gold) 4px, transparent 5px); pointer-events: none; }
+.stage-layout { position: relative; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6vw; max-width: 1440px; height: 100%; margin: auto; padding: 5rem 8vw 4rem; }
+.stage-copy { text-align: center; }
+.stage-invocation { font-size: 1.15rem; color: var(--gold-soft); margin-bottom: 1.6rem; }
+.stage-eyebrow { font-family: var(--font-label); font-size: .85rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); }
+.stage-names { display: flex; flex-direction: column; margin: 1.5rem 0; font-family: var(--font-display); font-size: clamp(4rem,7.5vw,7.5rem); font-weight: 500; line-height: 1.1; text-shadow: 0 6px 24px var(--night); }
+.stage-amp { font-style: italic; font-size: .43em; color: var(--gold); padding: .1em 0; }
+.stage-description { font-size: 1.45rem; }
+.stage-rule { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1.5rem auto; color: var(--gold); }
+.stage-rule::before, .stage-rule::after { content: ""; width: 4rem; height: 1px; background: var(--gold); }
+.stage-date { font-size: 1.4rem; color: var(--gold-soft); }
+.stage-invite { font-size: 1.15rem; margin-top: .7rem; opacity: .9; }
+.stage-button { display: inline-flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 2rem; padding: 1rem 1.6rem; border: 1px solid var(--gold); color: var(--maroon-deep); background: var(--gold-soft); box-shadow: 0 10px 35px color-mix(in oklab,var(--night) 60%,transparent); font-family: var(--font-label); font-size: .95rem; font-weight: 600; transition: transform .3s; }
+.stage-button:hover { transform: translateY(-3px); }
+.portrait-architecture { position: relative; perspective: 1200px; width: min(100%,46svh); margin: auto; }
+.portrait-frame { position: relative; aspect-ratio: 2/3; border-radius: 48% 48% 2px 2px / 32% 32% 2px 2px; border: 5px solid var(--gold); box-shadow: 14px 18px 0 color-mix(in oklab,var(--gold) 22%,var(--maroon-deep)), 30px 38px 80px var(--night); transform-style: preserve-3d; }
+.opening-portrait { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.arch-halo { position: absolute; inset: -1.5rem; border: 1px solid color-mix(in oklab,var(--gold) 50%,transparent); border-radius: 48% 48% 0 0 / 32% 32% 0 0; box-shadow: 0 0 80px color-mix(in oklab,var(--gold) 15%,transparent); }
+.portrait-door { position: absolute; top: 0; width: 50%; height: 100%; background: linear-gradient(90deg,color-mix(in oklab,var(--maroon) 75%,var(--night)),var(--maroon-deep)); border: 1px solid var(--gold); backface-visibility: hidden; transform-style: preserve-3d; }
+.door-left { left: 0; transform-origin: left center; border-radius: 100% 0 0 0 / 32% 0 0 0; }
+.door-right { right: 0; transform-origin: right center; border-radius: 0 100% 0 0 / 0 32% 0 0; }
+.door-tracery { position: absolute; inset: 13% 12% 5%; border: 1px solid var(--gold); border-radius: 50% 50% 0 0; background-image: repeating-linear-gradient(45deg, transparent 0 22px,color-mix(in oklab,var(--gold) 25%,transparent) 23px,transparent 24px); }
+.portrait-seal { position: absolute; top: 56%; left: 50%; transform: translate(-50%,-50%); width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; background: var(--gold-soft); color: var(--maroon); border: 5px double var(--gold); box-shadow: var(--shadow-glow); }
+.portrait-caption { position: relative; margin-top: 2.3rem; text-align: center; color: var(--gold-soft); font-size: 1.15rem; }
+.stage-bottom { position: absolute; bottom: 1.4rem; left: 0; right: 0; text-align: center; color: var(--gold-soft); font-size: .85rem; display: flex; gap: 1rem; justify-content: center; }
+.stage-orbit { position: absolute; width: 65vw; height: 65vw; border: 1px solid color-mix(in oklab,var(--gold) 18%,transparent); border-radius: 50%; pointer-events: none; }
+.orbit-one { right: -28vw; top: -20vw; }.orbit-two { left: -40vw; bottom: -40vw; }
+.card-frame { border-radius: .3rem; box-shadow: 0 2px 0 var(--gold-soft), 0 8px 0 -4px var(--border), var(--shadow-card); }
+.invitation-language[lang="gu"] .stage-names { line-height: 1.5; font-size: clamp(3.7rem,6.5vw,6.5rem); }
+.invitation-language[lang="gu"] .stage-eyebrow { letter-spacing: .04em; }
+@media(min-width: 1000px) { #celebrations ol { max-width: 70rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.5rem; } #celebrations ol > li { margin: 0; } }
+@media(max-width: 700px) {
+ .language-switch { top: .6rem; right: .6rem; }
+ .portrait-stage { min-height: 820px; height: auto; }
+ .stage-layout { display: flex; flex-direction: column-reverse; gap: 1.8rem; padding: 6rem 1.5rem 5rem; }
+ .portrait-architecture { width: min(65vw,280px); }
+ .portrait-caption { margin-top: 1.5rem; font-size: .95rem; }
+ .stage-invocation { margin-bottom: .8rem; font-size: 1rem; }.stage-names { flex-direction: row; align-items: center; justify-content: center; gap: .6rem; font-size: 3.2rem; margin: .8rem 0; }
+ .invitation-language[lang="gu"] .stage-names { font-size: 2.8rem; }
+ .stage-eyebrow { font-size: .7rem; }.stage-description { font-size: 1.2rem; }.stage-rule { margin: .9rem 0; }.stage-button { margin-top: 1.2rem; }.stage-bottom { font-size: .65rem; gap: .5rem; }
+}
+@media(max-width:700px) {
+ .portrait-stage { min-height: 660px; height: 100svh; }
+ .stage-layout { gap: 1rem; padding: 4.5rem 1.25rem 3rem; justify-content: center; }
+ .portrait-architecture { width: min(47vw,25svh); }
+ .portrait-caption { margin-top: 1rem; font-size: .8rem; }
+ .stage-invocation { margin-bottom: .4rem; font-size: .85rem; }
+ .stage-names { font-size: 2.9rem; margin: .3rem 0; }
+ .invitation-language[lang="gu"] .stage-names { font-size: 2.4rem; line-height: 1.55; }
+ .stage-description { font-size: 1rem; }.stage-rule { margin: .55rem 0; }.stage-date { font-size: 1.1rem; }.stage-invite { font-size: .9rem; margin-top: .35rem; }.stage-button { padding: .8rem 1.2rem; margin-top: .8rem; }
+ .stage-bottom { bottom: .7rem; }
+}
+@media(min-width:701px) and (max-height:850px) {
+ .portrait-stage { min-height: 600px; }
+ .stage-layout { padding-top: 4rem; padding-bottom: 3rem; gap: 3vw; }
+ .stage-names { font-size: 5rem; margin: .5rem 0; }
+ .invitation-language[lang="gu"] .stage-names { font-size: 4rem; line-height: 1.35; }
+ .stage-invocation { margin-bottom: .7rem; }.stage-rule { margin: .8rem 0; }.stage-button { margin-top: 1.1rem; }
+}

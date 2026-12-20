@@ -1,3 +1,4 @@
+import { useInvitation } from "./Language";
 import { useEffect, useState } from "react";
 import { weddingMoment } from "@/content/wedding";
 import { timeUntil } from "@/lib/countdown";
@@ -5,6 +6,7 @@ import { timeUntil } from "@/lib/countdown";
 const UNITS = ["days", "hours", "minutes", "seconds"] as const;
 
 export function Countdown() {
+  const { t } = useInvitation();
   // null until mounted so the server and the browser render the same thing
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -24,7 +26,7 @@ export function Countdown() {
   }
 
   return (
-    <div className="flex items-start justify-center gap-2 sm:gap-4" role="timer" aria-label="Time until the wedding">
+    <div className="flex items-start justify-center gap-2 sm:gap-4" role="timer" aria-label={t("Time until the wedding")}>
       {UNITS.map((unit, i) => (
         <div key={unit} className="flex items-start gap-2 sm:gap-4">
           <div className="flex flex-col items-center">
@@ -37,7 +39,7 @@ export function Countdown() {
                 {left ? String(left[unit]).padStart(2, "0") : "––"}
               </span>
             </div>
-            <span className="label-caps mt-2 text-[0.55rem] text-muted-foreground sm:text-[0.65rem]">{unit}</span>
+            <span className="label-caps mt-2 text-[0.55rem] text-muted-foreground sm:text-[0.65rem]">{t(unit)}</span>
           </div>
           {i < UNITS.length - 1 && (
             <span className="mt-4 font-display text-2xl text-gold sm:mt-7 sm:text-3xl" aria-hidden="true">

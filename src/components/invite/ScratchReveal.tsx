@@ -1,12 +1,13 @@
+import { useInvitation } from "./Language";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CalendarPlus } from "lucide-react";
-import { weddingDateLong, weddingDay } from "@/content/wedding";
 import { PetalCanvas } from "./PetalCanvas";
 
 const REVEAL_AT = 0.42; // share of the surface scratched away before it clears itself
 
 /** Red foil card that is scratched away with a finger or the mouse to show the wedding date. */
 export function ScratchReveal({ calendarUrl }: { calendarUrl: string }) {
+  const { weddingDateLong, weddingDay, t, language } = useInvitation();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const lastPoint = useRef<{ x: number; y: number } | null>(null);
@@ -43,15 +44,15 @@ export function ScratchReveal({ calendarUrl }: { calendarUrl: string }) {
     ctx.strokeRect(7, 7, w - 14, h - 14);
 
     const fontSize = Math.max(15, Math.min(w / 17, 30));
-    ctx.font = `600 ${fontSize}px Cinzel, "Cormorant Garamond", serif`;
+    ctx.font = `600 ${fontSize}px "Noto Serif Gujarati", Cinzel, serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#f7e3b5";
     ctx.shadowColor = "rgba(40, 0, 6, 0.6)";
     ctx.shadowBlur = 6;
-    ctx.fillText("✦  SCRATCH TO REVEAL  ✦", w / 2, h / 2);
+    ctx.fillText(t("✦  SCRATCH TO REVEAL  ✦"), w / 2, h / 2);
     ctx.shadowBlur = 0;
-  }, []);
+  }, [language]);
 
   useEffect(() => {
     paint();
@@ -150,7 +151,7 @@ export function ScratchReveal({ calendarUrl }: { calendarUrl: string }) {
       <PetalCanvas burstKey={burst} burstCount={160} festive className="-inset-y-40 z-10 h-[calc(100%+20rem)]" />
 
       <p className="label-caps mt-6 text-center text-maroon" role="status">
-        {revealed ? "· Save the Date ·" : started ? "· Keep Going ·" : "· Scratch ·"}
+        {t(revealed ? "· Save the Date ·" : started ? "· Keep Going ·" : "· Scratch ·")}
       </p>
       <div className="mt-5 flex justify-center">
         {revealed ? (
@@ -161,7 +162,7 @@ export function ScratchReveal({ calendarUrl }: { calendarUrl: string }) {
             className="label-caps inline-flex items-center gap-2 border border-gold/60 bg-card px-6 py-3 text-maroon transition hover:bg-maroon hover:text-primary-foreground"
           >
             <CalendarPlus className="size-4" aria-hidden="true" />
-            Add to Calendar
+            {t("Add to Calendar")}
           </a>
         ) : (
           <button
@@ -169,7 +170,7 @@ export function ScratchReveal({ calendarUrl }: { calendarUrl: string }) {
             onClick={reveal}
             className="text-base italic text-muted-foreground underline decoration-gold/60 underline-offset-4 hover:text-maroon"
           >
-            or tap here to reveal the date
+            {t("or tap here to reveal the date")}
           </button>
         )}
       </div>
