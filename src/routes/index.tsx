@@ -29,8 +29,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preload", as: "image", href: images.opening, media: "(orientation: portrait)", fetchPriority: "high" },
-      { rel: "preload", as: "image", href: images.openingWide, media: "(orientation: landscape)", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: images.entrancePoster, fetchPriority: "high" },
     ],
   }),
   component: () => <InvitationLanguageProvider><Index /></InvitationLanguageProvider>,

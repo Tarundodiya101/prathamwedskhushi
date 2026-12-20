@@ -6,6 +6,9 @@ import openingWide from "@/assets/opening-wide.jpg.asset.json";
 import templeWide from "@/assets/temple-wide.jpg.asset.json";
 import corridorWide from "@/assets/corridor-wide.jpg.asset.json";
 import ganeshaWide from "@/assets/ganesha-wide.jpg.asset.json";
+import entranceVideo from "@/assets/ayodhya-temple-journey.mp4.asset.json";
+import entrancePoster from "@/assets/ayodhya-temple-first.jpg.asset.json";
+import entranceFinal from "@/assets/ayodhya-temple-last.jpg.asset.json";
 import skyline from "@/assets/skyline.webp.asset.json";
 import couple from "@/assets/couple-portrait-web.jpg.asset.json";
 import evGeet from "@/assets/ev-geet.jpg.asset.json";
@@ -38,6 +41,9 @@ export interface Person {
 }
 
 export const images = {
+  entranceVideo: entranceVideo.url,
+  entrancePoster: entrancePoster.url,
+  entranceFinal: entranceFinal.url,
   opening: opening.url,
   temple: temple.url,
   corridor: corridor.url,
