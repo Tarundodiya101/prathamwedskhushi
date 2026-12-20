@@ -40,16 +40,13 @@ export function Gallery() {
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className={`${item.tall ? "aspect-[3/4]" : "aspect-[4/3]"} w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110`}
+                  className={`${item.tall ? "aspect-[2/3]" : "aspect-[3/2]"} w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110`}
                 />
               </span>
             </button>
           </Reveal>
         ))}
       </div>
-      <p className="mt-6 text-center text-base italic text-muted-foreground">
-        Illustrations are shown here until the family's photographs are added.
-      </p>
 
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-[min(92vw,56rem)] border-gold/50 bg-maroon-deep p-2 text-primary-foreground sm:p-3">

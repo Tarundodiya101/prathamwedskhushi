@@ -48,12 +48,13 @@ export function CoupleCard() {
           <p className="mt-9 text-center font-display text-xl italic text-maroon">May all be happy and blessed</p>
         </div>
         <div className="relative">
-          <div className="absolute inset-x-0 top-0 z-10 h-24 bg-linear-to-b from-card to-transparent" aria-hidden="true" />
           <img
             src={images.couple}
-            alt="Illustration of a bride and groom holding hands"
+            alt={images.coupleAlt}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover"
+            width={1280}
+            height={1920}
+            className="aspect-[2/3] w-full object-cover"
           />
         </div>
       </article>

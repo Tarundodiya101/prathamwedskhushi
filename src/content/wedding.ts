@@ -3,7 +3,7 @@ import temple from "@/assets/temple.jpg.asset.json";
 import corridor from "@/assets/corridor.jpg.asset.json";
 import ganesha from "@/assets/ganesha.jpg.asset.json";
 import skyline from "@/assets/skyline.webp.asset.json";
-import couple from "@/assets/couple.jpg.asset.json";
+import couple from "@/assets/couple-portrait-web.jpg.asset.json";
 import evGeet from "@/assets/ev-geet.jpg.asset.json";
 import evMandap from "@/assets/ev-mandap.jpg.asset.json";
 import evMamera from "@/assets/ev-mamera.jpg.asset.json";
@@ -11,11 +11,11 @@ import evGarba from "@/assets/ev-garba.jpg.asset.json";
 import evJaan from "@/assets/ev-jaan.jpg.asset.json";
 import evHast from "@/assets/ev-hast.jpg.asset.json";
 import evBhojan from "@/assets/ev-bhojan.jpg.asset.json";
-import g1 from "@/assets/g1.jpg.asset.json";
-import g2 from "@/assets/g2.jpg.asset.json";
-import g3 from "@/assets/g3.jpg.asset.json";
-import g4 from "@/assets/g4.jpg.asset.json";
-import g5 from "@/assets/g5.jpg.asset.json";
+import holdingHands from "@/assets/couple-holding-hands.jpg.asset.json";
+import carvedPillars from "@/assets/couple-carved-pillars.jpg.asset.json";
+import dancing from "@/assets/couple-dancing.jpg.asset.json";
+import stoneSteps from "@/assets/couple-stone-steps.jpg.asset.json";
+import sunset from "@/assets/couple-sunset.jpg.asset.json";
 
 /**
  * Every word and picture of the invitation lives in this file.
@@ -40,6 +40,7 @@ export const images = {
   ganesha: ganesha.url,
   skyline: skyline.url,
   couple: couple.url,
+  coupleAlt: "Pratham and Khushi sharing a tender moment",
 };
 
 export const couple_ = {
@@ -236,12 +237,12 @@ export const family = {
   ],
 };
 
-/** Illustrations standing in until the family's photographs arrive. */
+/** Photographs supplied by the family. */
 export const gallery = [
-  { src: g1.url, alt: "Rose and jasmine wedding garlands", tall: true },
-  { src: g2.url, alt: "Kalash with coconut and lamps", tall: false },
-  { src: g3.url, alt: "Bride's hands with mehndi and bangles", tall: true },
-  { src: couple.url, alt: "Bride and groom holding hands", tall: false },
-  { src: g5.url, alt: "Palace archway lit with lamps", tall: true },
-  { src: g4.url, alt: "Groom's safa, mojari and pearls", tall: false },
+  { src: carvedPillars.url, alt: "Pratham and Khushi beneath carved stone pillars", tall: true },
+  { src: stoneSteps.url, alt: "Pratham and Khushi together on stone steps", tall: false },
+  { src: dancing.url, alt: "Pratham and Khushi dancing beside the water", tall: true },
+  { src: couple.url, alt: images.coupleAlt, tall: true },
+  { src: holdingHands.url, alt: "Pratham and Khushi holding hands", tall: true },
+  { src: sunset.url, alt: "Pratham and Khushi overlooking a fort at sunset", tall: true },
 ];
