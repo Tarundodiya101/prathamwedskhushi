@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All invitation wording, names, dates, events and image references live in `src/content/wedding.ts`; components read from it and never hard-code personal details. Why: details arrive piecemeal from the family and must change in one place. A `null` value renders a marked "to be announced" line.
+- RSVP replies are written only through the `submitRsvp` server function (service credentials); the `rsvps` table has no browser-facing policies. Why: guests must never be able to read other replies.

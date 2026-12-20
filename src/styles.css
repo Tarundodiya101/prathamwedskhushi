@@ -32,6 +32,16 @@
  */
 
 @theme inline {
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-label: "Cinzel", "Cormorant Garamond", serif;
+  --font-sans: "Cormorant Garamond", Georgia, serif;
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-saffron: var(--saffron);
+  --color-ivory: var(--ivory);
+  --color-night: var(--night);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,85 +84,139 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+:root {
+  --radius: 0.25rem;
+  --ivory: oklch(0.972 0.016 82);
+  --gold: oklch(0.7 0.115 78);
+  --gold-soft: oklch(0.86 0.075 85);
+  --maroon: oklch(0.4 0.15 20);
+  --maroon-deep: oklch(0.27 0.1 18);
+  --saffron: oklch(0.72 0.17 55);
+  --night: oklch(0.2 0.05 300);
+  --background: var(--ivory);
+  --foreground: oklch(0.3 0.06 25);
+  --card: oklch(0.992 0.007 85);
+  --card-foreground: oklch(0.3 0.06 25);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: var(--maroon);
+  --primary-foreground: oklch(0.98 0.015 85);
+  --secondary: oklch(0.94 0.03 80);
+  --secondary-foreground: var(--maroon-deep);
+  --muted: oklch(0.945 0.02 80);
+  --muted-foreground: oklch(0.5 0.05 40);
+  --accent: oklch(0.93 0.045 82);
+  --accent-foreground: var(--maroon-deep);
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0.01 85);
+  --border: oklch(0.87 0.045 80);
+  --input: oklch(0.85 0.05 80);
+  --ring: var(--gold);
+  --chart-1: var(--maroon);
+  --chart-2: var(--gold);
+  --chart-3: var(--saffron);
+  --chart-4: var(--gold-soft);
+  --chart-5: var(--maroon-deep);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  --gradient-scratch: linear-gradient(120deg, oklch(0.36 0.15 18), oklch(0.5 0.19 22) 50%, oklch(0.34 0.14 18));
+  --gradient-page: radial-gradient(120% 60% at 50% 0%, oklch(0.985 0.012 85), var(--ivory) 60%, oklch(0.95 0.035 70));
+  --shadow-card: 0 18px 50px -22px color-mix(in oklab, var(--maroon-deep) 45%, transparent), 0 2px 6px -2px color-mix(in oklab, var(--maroon-deep) 18%, transparent);
+  --shadow-glow: 0 0 40px color-mix(in oklab, var(--gold) 55%, transparent);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+}
+
+/* Small-caps style label, as on the reference invitation */
+@utility label-caps {
+  font-family: var(--font-label);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+/* Row of gold temple-eave triangles along the top of a section */
+@utility jali-border {
+  height: 18px;
+  background-image:
+    linear-gradient(135deg, var(--gold-soft) 25%, transparent 25%),
+    linear-gradient(225deg, var(--gold-soft) 25%, transparent 25%);
+  background-size: 18px 36px;
+  background-position: 0 0;
+  border-top: 3px solid var(--gold);
+  opacity: 0.9;
+}
+
+@utility page-surface {
+  background: var(--gradient-page);
+}
+
+@utility card-frame {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  outline: 1px solid color-mix(in oklab, var(--gold) 28%, transparent);
+  outline-offset: -7px;
+}
+
+@utility text-gold-glow {
+  color: var(--gold-soft);
+  text-shadow: 0 0 18px color-mix(in oklab, var(--saffron) 80%, transparent), 0 2px 8px color-mix(in oklab, var(--maroon-deep) 80%, transparent);
+}
+
+@utility text-on-scene {
+  text-shadow: 0 2px 18px color-mix(in oklab, var(--night) 85%, transparent), 0 1px 3px color-mix(in oklab, var(--night) 70%, transparent);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+@utility animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+@utility animate-scroll-cue { animation: scroll-cue 1.8s ease-in-out infinite; }
+@utility shimmer-line {
+  background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--gold-soft) 60%, transparent) 50%, transparent 70%);
+  background-size: 60% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float-slow, .animate-scroll-cue, .shimmer-line { animation: none; }
+}
+
+/* Velvet stage curtain used in the entrance sequence */
+@utility curtain-folds {
+  background-image:
+    linear-gradient(to bottom, color-mix(in oklab, var(--night) 35%, transparent), transparent 30%, color-mix(in oklab, var(--night) 45%, transparent)),
+    repeating-linear-gradient(90deg, oklch(0.3 0.12 20) 0 22px, oklch(0.46 0.18 24) 38px, oklch(0.36 0.15 21) 56px, oklch(0.27 0.11 19) 70px);
 }
