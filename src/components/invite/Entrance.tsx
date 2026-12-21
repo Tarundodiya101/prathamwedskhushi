@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, Sparkles } from "lucide-react";
 import { useInvitation } from "./Language";
 
-/** Play the original reference footage once, without approximating its camera motion. */
+/** Play the generated 4K temple journey once before revealing the invitation. */
 export function Entrance({ onOpened }: { onOpened: () => void }) {
   const { couple_, images, weddingDateLong, weddingDay, t } = useInvitation();
   const reduce = useReducedMotion();
@@ -38,7 +38,7 @@ export function Entrance({ onOpened }: { onOpened: () => void }) {
     <section className="ayodhya" aria-label={t("The Wedding Invitation")} data-stage={stage}>
       <img className="ay-reference-backdrop" src={done ? images.entranceFinal : images.entrancePoster} alt="" aria-hidden="true" />
       <div className="ay-reference-frame">
-        <img src={done ? images.entranceFinal : images.entrancePoster} alt="" fetchPriority="high" width={720} height={1280} />
+        <img src={done ? images.entranceFinal : images.entrancePoster} alt="" fetchPriority="high" width={1080} height={1920} />
         {!done && (
           <video
             ref={videoRef}
