@@ -244,6 +244,8 @@
 .ay-reference-frame { position: absolute; inset: 0; }
 .ay-reference-frame img, .ay-reference-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .ay-reference-video { z-index: 1; }
+.ayodhya[data-stage="cover"] .ay-reference-video { visibility: hidden; }
+.ay-invitation-ganpati { width: clamp(52px, 9svh, 96px); height: clamp(52px, 9svh, 96px); object-fit: contain; flex-shrink: 0; }
 .ay-scene { position: absolute; inset: 0; transform-origin: var(--focus); will-change: transform, opacity; }
 .ay-scene img, .ay-scene picture, .ay-drift { display: block; width: 100%; height: 100%; }
 .ay-scene img { object-fit: cover; user-select: none; }
@@ -274,7 +276,7 @@
 .ay-bloom-shrine { background: radial-gradient(circle at 50% 45%, oklch(0.995 0.02 95), oklch(0.96 0.08 88) 30%, color-mix(in oklab, var(--marigold) 60%, transparent) 50%, transparent 72%); }
 .ay-vignette { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, color-mix(in oklab, var(--night) 55%, transparent)); }
 .ay-cover, .ay-invite { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(3.2rem, 9svh, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right), env(safe-area-inset-left)) max(1.6rem, 6svh, env(safe-area-inset-bottom)); }
-.ay-cover { justify-content: space-between; background: linear-gradient(to bottom, color-mix(in oklab, var(--night) 62%, transparent), transparent 46%, transparent 62%, color-mix(in oklab, var(--night) 78%, transparent)); }
+.ay-cover { justify-content: space-between; background: linear-gradient(to bottom, color-mix(in oklab, var(--night) 32%, transparent), transparent 38%, transparent 72%, color-mix(in oklab, var(--night) 48%, transparent)); }
 .ay-invite { justify-content: flex-end; gap: .35rem; background: linear-gradient(to top, color-mix(in oklab, var(--maroon-deep) 92%, transparent), color-mix(in oklab, var(--maroon-deep) 62%, transparent) 30%, transparent 58%); }
 .ay-invocation { font-size: clamp(.95rem, 2.4svh, 1.2rem); color: var(--marigold); text-shadow: 0 2px 10px var(--night); }
 .ay-eyebrow { margin-top: .5rem; font-family: var(--font-label); font-size: clamp(.72rem, 1.9svh, .92rem); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-soft); text-shadow: 0 2px 10px var(--night); }

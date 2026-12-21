@@ -38,7 +38,7 @@ export function Entrance({ onOpened }: { onOpened: () => void }) {
     <section className="ayodhya" aria-label={t("The Wedding Invitation")} data-stage={stage}>
       <img className="ay-reference-backdrop" src={done ? images.entranceFinal : images.entrancePoster} alt="" aria-hidden="true" />
       <div className="ay-reference-frame">
-        <img src={done ? images.entranceFinal : images.entrancePoster} alt="" fetchPriority="high" width={1080} height={1920} />
+        <img src={done ? images.entranceFinal : images.entrancePoster} alt="" fetchPriority="high" width={2160} height={3840} />
         {!done && (
           <video
             ref={videoRef}
@@ -88,6 +88,7 @@ export function Entrance({ onOpened }: { onOpened: () => void }) {
       )}
       {done && (
         <motion.div className="ay-invite" initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1 }}>
+          <img className="ay-invitation-ganpati" src={images.invitationGanpati} alt={t("Shree Ganeshay Namah")} width={768} height={768} />
           <p className="ay-eyebrow">{t("You Are Invited To")}</p>
           {names}
           <p className="ay-date">{t("Shubh Vivah")} · {weddingDateLong}</p>
