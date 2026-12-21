@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
+import roseSheet from "@/assets/rose-petals.png.asset.json";
+import marigoldSheet from "@/assets/marigold-petals.png.asset.json";
+
 interface Petal {
   x: number;
   y: number;
@@ -9,61 +12,68 @@ interface Petal {
   rot: number;
   vr: number;
   size: number;
-  color: string;
+  /** Which photographed petal to draw: 0-5 rose, 6-11 marigold. */
+  kind: number;
   phase: number;
+  flip: number;
+  vflip: number;
   ambient: boolean;
   depth: number;
 }
 
-const ROSE = ["#c8102e", "#e23a4e", "#a50d24", "#f0627a"];
-const FESTIVE = [...ROSE, "#f6a21c", "#ffcf4a", "#f47b20"];
+const TILE = 128;
+const PER_SHEET = 6;
 
 function rand(min: number, max: number) {
   return min + Math.random() * (max - min);
 }
-/** Pre-rendered rose petal: curled, shaded and veined, so it reads as a real petal rather than a flat dot. */
-const sprites = new Map<string, HTMLCanvasElement>();
-function sprite(color: string): HTMLCanvasElement {
-  const cached = sprites.get(color);
-  if (cached) return cached;
-  const c = document.createElement("canvas");
-  c.width = 64;
-  c.height = 64;
-  const g = c.getContext("2d");
-  if (g) {
-    g.translate(32, 32);
-    g.beginPath();
-    g.moveTo(0, 28);
-    g.bezierCurveTo(-30, 12, -26, -24, -6, -26);
-    g.bezierCurveTo(-2, -27, -1, -22, 0, -20);
-    g.bezierCurveTo(1, -22, 2, -27, 6, -26);
-    g.bezierCurveTo(26, -24, 30, 12, 0, 28);
-    g.closePath();
-    const fill = g.createRadialGradient(-6, 8, 2, 0, 0, 34);
-    fill.addColorStop(0, "#ffd9df");
-    fill.addColorStop(0.28, color);
-    fill.addColorStop(1, "#5d0616");
-    g.fillStyle = fill;
-    g.fill();
-    g.strokeStyle = "rgba(90,5,20,0.35)";
-    g.lineWidth = 1;
-    g.beginPath();
-    g.moveTo(0, 26);
-    g.quadraticCurveTo(-3, 4, 0, -18);
-    g.stroke();
-    g.strokeStyle = "rgba(255,255,255,0.28)";
-    g.lineWidth = 2;
-    g.beginPath();
-    g.moveTo(-16, -8);
-    g.quadraticCurveTo(-20, 6, -8, 18);
-    g.stroke();
-  }
-  sprites.set(color, c);
-  return c;
+
+/**
+ * Photographed petals, kept sharp and slightly soft.
+ * Far and very near petals use the softer copies, like a camera lens.
+ */
+let atlas: HTMLCanvasElement[] | null = null;
+let atlasLoading = false;
+const atlasWaiters = new Set<() => void>();
+function loadAtlas(onReady: () => void) {
+  if (atlas) return;
+  atlasWaiters.add(onReady);
+  if (atlasLoading) return;
+  atlasLoading = true;
+  const sources = [roseSheet.url, marigoldSheet.url];
+  const loaded: HTMLImageElement[] = [];
+  let pending = sources.length;
+  sources.forEach((src, i) => {
+    const img = new Image();
+    img.onload = () => {
+      loaded[i] = img;
+      if (--pending > 0) return;
+      const sharp = document.createElement("canvas");
+      sharp.width = TILE * PER_SHEET * sources.length;
+      sharp.height = TILE;
+      const g = sharp.getContext("2d");
+      loaded.forEach((sheet, n) => g?.drawImage(sheet, n * TILE * PER_SHEET, 0));
+      // Shrinking then enlarging a copy softens it on every browser, without canvas filters.
+      const soften = (factor: number) => {
+        const c = document.createElement("canvas");
+        c.width = Math.round(sharp.width / factor);
+        c.height = Math.round(sharp.height / factor);
+        const cg = c.getContext("2d");
+        if (cg) { cg.imageSmoothingQuality = "high"; cg.drawImage(sharp, 0, 0, c.width, c.height); }
+        return c;
+      };
+      atlas = [sharp, soften(5)];
+      atlasWaiters.forEach((fn) => fn());
+      atlasWaiters.clear();
+    };
+    img.onerror = () => { atlasLoading = false; };
+    img.src = src;
+  });
 }
 
-function pick(list: string[]) {
-  return list[Math.floor(Math.random() * list.length)] ?? "#c8102e";
+function pickKind(festive: boolean) {
+  const sheet = festive && Math.random() < 0.45 ? 1 : 0;
+  return sheet * PER_SHEET + Math.floor(Math.random() * PER_SHEET);
 }
 
 /**
@@ -94,7 +104,6 @@ export function PetalCanvas({
     if (!canvas || !ctx) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const palette = festive ? FESTIVE : ROSE;
     let raf = 0;
     let visible = true;
     let last = performance.now();
@@ -109,27 +118,31 @@ export function PetalCanvas({
     };
     resize();
 
-    const spawnAmbient = (anywhere: boolean): Petal => ({
-      x: rand(0, size.current.w),
-      y: anywhere ? rand(0, size.current.h) : -20,
-      vx: rand(-14, 14),
-      vy: rand(26, 60),
-      rot: rand(0, Math.PI * 2),
-      vr: rand(-1.2, 1.2),
-      size: rand(7, 15),
-      color: pick(palette),
-      phase: rand(0, Math.PI * 2),
-      ambient: true,
-      depth: 1,
-    });
-    const withDepth = (p: Petal): Petal => {
-      const depth = rand(0.45, 1.35);
-      return { ...p, depth, size: p.size * depth, vy: p.vy * depth };
+    // Most petals drift in the middle distance; a few pass close to the viewer, large and slightly soft.
+    const spawnAmbient = (anywhere: boolean): Petal => {
+      const roll = Math.random();
+      const depth = roll < 0.5 ? rand(0.4, 0.7) : roll < 0.93 ? rand(0.8, 1.25) : rand(1.5, 1.9);
+      const small = size.current.w < 640 ? 0.8 : 1;
+      return {
+        x: rand(-20, size.current.w + 20),
+        y: anywhere ? rand(0, size.current.h) : -60,
+        vx: rand(-10, 16),
+        vy: rand(38, 62) * (0.55 + depth * 0.5),
+        rot: rand(0, Math.PI * 2),
+        vr: rand(-0.5, 0.5),
+        size: rand(20, 30) * depth * small,
+        kind: pickKind(festive),
+        phase: rand(0, Math.PI * 2),
+        flip: rand(0, Math.PI * 2),
+        vflip: rand(0.5, 1.5) * (Math.random() < 0.5 ? -1 : 1),
+        ambient: true,
+        depth,
+      };
     };
 
     petals.current = petals.current.filter((p) => !p.ambient);
     const count = Math.round(ambient * (size.current.w < 640 ? 0.6 : 1));
-    for (let i = 0; i < count; i++) petals.current.push(withDepth(spawnAmbient(true)));
+    for (let i = 0; i < count; i++) petals.current.push(spawnAmbient(true));
 
     const draw = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
@@ -137,26 +150,38 @@ export function PetalCanvas({
       const { w, h } = size.current;
       ctx.clearRect(0, 0, w, h);
       const next: Petal[] = [];
+      const sheets = atlas;
       for (const p of petals.current) {
-        p.phase += dt * 1.6;
+        p.phase += dt * (1.1 + 0.5 / p.depth);
+        p.flip += p.vflip * dt;
         if (!p.ambient) p.vy += 130 * dt;
         p.vx *= p.ambient ? 1 : 0.985;
-        p.x += (p.vx + Math.sin(p.phase) * 18) * dt;
-        p.y += p.vy * dt;
-        p.rot += p.vr * dt;
-        if (p.y > h + 30 || p.x < -40 || p.x > w + 40) {
-          if (p.ambient) next.push(withDepth(spawnAmbient(false)));
+        // A petal falls like a leaf: it slides sideways, slows as it turns flat, then slips down again.
+        const flutter = Math.sin(p.phase);
+        const flat = Math.abs(Math.cos(p.flip));
+        p.x += (p.vx + flutter * 26 * p.depth) * dt;
+        p.y += p.vy * (p.ambient ? 1.15 - 0.4 * flat : 1) * dt;
+        p.rot += (p.vr + Math.cos(p.phase) * 0.9) * dt;
+        const reach = p.size + 20;
+        if (p.y > h + reach || p.x < -reach - 20 || p.x > w + reach + 20) {
+          if (p.ambient) next.push(spawnAmbient(false));
           continue;
         }
         next.push(p);
+        if (!sheets) continue;
+        const level = p.depth > 1.4 || p.depth < 0.75 ? 1 : 0;
+        const sheet = sheets[level];
+        if (!sheet) continue;
+        const tile = sheet.height;
+        const turn = Math.cos(p.flip);
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        // Tumbling: the petal flips over on two axes as it falls.
-        ctx.scale(0.35 + 0.65 * Math.abs(Math.sin(p.phase * 0.7)), 0.3 + 0.7 * Math.abs(Math.cos(p.phase)));
-        ctx.globalAlpha = Math.min(1, 0.45 + p.depth * 0.5);
-        const d = p.size * 2.2;
-        ctx.drawImage(sprite(p.color), -d / 2, -d / 2, d, d);
+        // Turning in the air: the petal narrows to its edge and shows its other side.
+        ctx.scale(1, (turn < 0 ? -1 : 1) * Math.max(0.2, Math.abs(turn)));
+        ctx.globalAlpha = p.depth < 0.75 ? 0.9 : 1;
+        const d = p.size * 2;
+        ctx.drawImage(sheet, p.kind * tile, 0, tile, tile, -d / 2, -d / 2, d, d);
         ctx.restore();
       }
       petals.current = next;
@@ -179,6 +204,7 @@ export function PetalCanvas({
     });
     io.observe(canvas);
     wake.current();
+    loadAtlas(() => wake.current());
 
     return () => {
       cancelAnimationFrame(raf);
@@ -192,7 +218,6 @@ export function PetalCanvas({
     if (burstKey === 0) return;
     const { w, h } = size.current;
     if (w === 0) return;
-    const palette = festive ? FESTIVE : ROSE;
     for (let i = 0; i < burstCount; i++) {
       const angle = rand(0, Math.PI * 2);
       const speed = rand(80, Math.max(w, h) * 0.75);
@@ -203,9 +228,11 @@ export function PetalCanvas({
         vy: Math.sin(angle) * speed - 120,
         rot: rand(0, Math.PI * 2),
         vr: rand(-4, 4),
-        size: rand(5, 13),
-        color: pick(palette),
+        size: rand(9, 18),
+        kind: pickKind(festive),
         phase: rand(0, Math.PI * 2),
+        flip: rand(0, Math.PI * 2),
+        vflip: rand(-4, 4),
         ambient: false,
         depth: rand(0.7, 1.3),
       });

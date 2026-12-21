@@ -88,7 +88,6 @@ export function Entrance({ onOpened }: { onOpened: () => void }) {
       )}
       {done && (
         <motion.div className="ay-invite" initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1 }}>
-          <img className="ay-invitation-ganpati" src={images.invitationGanpati} alt={t("Shree Ganeshay Namah")} width={768} height={768} />
           <p className="ay-eyebrow">{t("You Are Invited To")}</p>
           {names}
           <p className="ay-date">{t("Shubh Vivah")} · {weddingDateLong}</p>

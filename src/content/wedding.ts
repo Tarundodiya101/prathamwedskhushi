@@ -8,8 +8,7 @@ import corridorWide from "@/assets/corridor-wide.jpg.asset.json";
 import ganeshaWide from "@/assets/ganesha-wide.jpg.asset.json";
 import entranceVideo from "@/assets/ram-seated-opening-4k.mp4.asset.json";
 import entrancePoster from "@/assets/temple-opening-clear.jpg.asset.json";
-import invitationGanpati from "@/assets/ganpati-invitation.png.asset.json";
-import entranceFinal from "@/assets/ram-seated-final.jpg.asset.json";
+import entranceFinal from "@/assets/ram-seated-final-4k.jpg.asset.json";
 import skyline from "@/assets/skyline.webp.asset.json";
 import couple from "@/assets/couple-portrait-web.jpg.asset.json";
 import evGeet from "@/assets/ev-geet.jpg.asset.json";
@@ -45,7 +44,6 @@ export const images = {
   entranceVideo: entranceVideo.url,
   entrancePoster: entrancePoster.url,
   entranceFinal: entranceFinal.url,
-  invitationGanpati: invitationGanpati.url,
   opening: opening.url,
   temple: temple.url,
   corridor: corridor.url,
