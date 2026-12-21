@@ -64,7 +64,7 @@ function Index() {
   return (
     <main>
       {/* Rose petals drift over every page of the invitation, from the opening to the closing. */}
-      <PetalCanvas ambient={30} className="fixed z-40 h-screen w-screen" />
+      <PetalCanvas ambient={14} className="fixed z-40 h-screen w-screen" />
       <Entrance onOpened={onOpened} />
 
       <div inert={!opened} aria-hidden={!opened}>

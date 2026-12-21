@@ -121,7 +121,7 @@ export function PetalCanvas({
     // Most petals drift in the middle distance; a few pass close to the viewer, large and slightly soft.
     const spawnAmbient = (anywhere: boolean): Petal => {
       const roll = Math.random();
-      const depth = roll < 0.5 ? rand(0.4, 0.7) : roll < 0.93 ? rand(0.8, 1.25) : rand(1.5, 1.9);
+      const depth = roll < 0.5 ? rand(0.4, 0.7) : roll < 0.93 ? rand(0.8, 1.25) : rand(1.3, 1.5);
       const small = size.current.w < 640 ? 0.8 : 1;
       return {
         x: rand(-20, size.current.w + 20),
@@ -130,7 +130,7 @@ export function PetalCanvas({
         vy: rand(38, 62) * (0.55 + depth * 0.5),
         rot: rand(0, Math.PI * 2),
         vr: rand(-0.5, 0.5),
-        size: rand(20, 30) * depth * small,
+        size: rand(9, 14) * depth * small,
         kind: pickKind(festive),
         phase: rand(0, Math.PI * 2),
         flip: rand(0, Math.PI * 2),
@@ -169,7 +169,7 @@ export function PetalCanvas({
         }
         next.push(p);
         if (!sheets) continue;
-        const level = p.depth > 1.4 || p.depth < 0.75 ? 1 : 0;
+        const level = p.depth < 0.75 ? 1 : 0;
         const sheet = sheets[level];
         if (!sheet) continue;
         const tile = sheet.height;
@@ -228,7 +228,7 @@ export function PetalCanvas({
         vy: Math.sin(angle) * speed - 120,
         rot: rand(0, Math.PI * 2),
         vr: rand(-4, 4),
-        size: rand(9, 18),
+        size: rand(6, 12),
         kind: pickKind(festive),
         phase: rand(0, Math.PI * 2),
         flip: rand(0, Math.PI * 2),
