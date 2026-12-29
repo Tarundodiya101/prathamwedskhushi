@@ -16,19 +16,19 @@ function PersonBlock({ label, person, relation }: { label: string; person: Perso
   return (
     <div className="text-center">
       <p className="label-caps text-gold">{t(label)}</p>
-      <h3 className="mt-3 font-display text-4xl font-medium leading-tight text-balance text-maroon">
-        {person.name ?? <Awaited>{t("Name")}</Awaited>}
+      <h3 className="mt-3 font-display text-5xl font-semibold leading-tight text-balance text-maroon">
+        {person.first ?? <Awaited>{t("Name")}</Awaited>}
       </h3>
-      <div className="mt-4 space-y-1.5 text-lg text-foreground">
+      <div className="couple-details mt-4 space-y-1.5 text-base text-foreground">
         <p>
-          <span className="italic text-muted-foreground">{t(relation)} </span>
+          <span className="text-muted-foreground">{t(relation)} </span>
           {person.mother ?? <Awaited>{t("Mother's name")}</Awaited>}
         </p>
         <p className="text-gold" aria-hidden="true">
           &amp;
         </p>
         <p>{person.father ?? <Awaited>{t("Father's name")}</Awaited>}</p>
-        <p className="label-caps pt-2 text-muted-foreground">{person.place ?? t("Native place — to be announced")}</p>
+        <p className="pt-3 text-sm leading-relaxed text-muted-foreground">{person.place ?? t("Native place — to be announced")}</p>
       </div>
     </div>
   );

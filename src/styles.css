@@ -98,6 +98,16 @@
   --night: oklch(0.2 0.05 300);
   --marigold: oklch(0.82 0.17 82);
   --sandstone: oklch(0.89 0.055 72);
+  --royal-velvet: oklch(0.29 0.09 15);
+  --royal-velvet-glow: oklch(0.38 0.11 15);
+  --royal-cream: oklch(0.95 0.035 82);
+  --royal-paper: oklch(0.975 0.023 82);
+  --royal-gold: oklch(0.82 0.085 82);
+  --royal-paper-gold: oklch(0.49 0.075 76);
+  --royal-text: oklch(0.94 0.035 82);
+  --royal-muted: oklch(0.81 0.035 65);
+  --royal-paper-text: oklch(0.31 0.065 20);
+  --royal-paper-muted: oklch(0.45 0.045 30);
   --background: var(--ivory);
   --foreground: oklch(0.3 0.06 25);
   --card: oklch(0.992 0.007 85);
@@ -307,7 +317,43 @@
 }
 
 /* ---------- Temple dressing on every page ---------- */
-.page-surface { background-image: repeating-linear-gradient(45deg, color-mix(in oklab, var(--gold) 9%, transparent) 0 1px, transparent 1px 22px), repeating-linear-gradient(-45deg, color-mix(in oklab, var(--gold) 9%, transparent) 0 1px, transparent 1px 22px), var(--gradient-page); }
+.page-surface {
+  --font-display: "Lora", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --foreground: var(--royal-text);
+  --muted-foreground: var(--royal-muted);
+  --gold: var(--royal-gold);
+  --card: var(--royal-paper);
+  --royal-ink: var(--royal-cream);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  border-top: 1px solid color-mix(in oklab, var(--royal-gold) 35%, transparent);
+  background-color: var(--royal-velvet);
+  background-image: radial-gradient(ellipse at 50% 0, var(--royal-velvet-glow), transparent 65%), repeating-linear-gradient(45deg, color-mix(in oklab, var(--royal-gold) 5%, transparent) 0 1px, transparent 1px 32px), repeating-linear-gradient(-45deg, color-mix(in oklab, var(--royal-gold) 5%, transparent) 0 1px, transparent 1px 32px);
+}
+.page-surface .text-maroon { color: var(--royal-ink); }
+.page-surface .font-display { font-family: var(--font-display); }
+.page-surface .card-frame, .page-surface .bg-card {
+  --foreground: var(--royal-paper-text);
+  --muted-foreground: var(--royal-paper-muted);
+  --gold: var(--royal-paper-gold);
+  --royal-ink: var(--maroon);
+  color: var(--foreground);
+}
+.page-surface .card-frame {
+  background-image: linear-gradient(135deg, var(--royal-paper), var(--royal-cream));
+  border-color: var(--royal-gold);
+  outline-color: color-mix(in oklab, var(--royal-paper-gold) 35%, transparent);
+  border-radius: .65rem;
+  box-shadow: 0 2px 0 var(--royal-gold), 0 18px 45px -14px color-mix(in oklab, var(--night) 70%, transparent);
+}
+.page-surface .label-caps { font-weight: 600; letter-spacing: .13em; line-height: 1.7; }
+.page-surface h2, .page-surface h3 { font-weight: 600; letter-spacing: -.025em; }
+.page-surface .couple-details { line-height: 1.65; }
+.page-surface a.bg-maroon { border: 1px solid var(--royal-gold); border-radius: .4rem; }
+.invitation-language[lang="gu"] .page-surface { --font-display: "Noto Serif Gujarati", serif; --font-sans: "Noto Sans Gujarati", sans-serif; }
+.invitation-language[lang="gu"] .page-surface h2, .invitation-language[lang="gu"] .page-surface h3 { letter-spacing: 0; }
 @keyframes toran-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 .toran { --k: 1; position: absolute; inset: 0 0 auto 0; z-index: 2; display: flex; justify-content: space-between; padding: 0 4%; height: 0; pointer-events: none; }
 .toran::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 26px; border-top: 4px solid var(--gold); background: radial-gradient(circle at 50% 0, var(--maroon) 0 15px, var(--gold) 15px 17.5px, transparent 18px) 0 0 / 36px 20px repeat-x, linear-gradient(var(--maroon), var(--maroon)) 0 0 / 100% 5px no-repeat; filter: drop-shadow(0 4px 5px color-mix(in oklab, var(--maroon-deep) 35%, transparent)); }
@@ -323,7 +369,7 @@
 .heading-foil { display: block; width: min(15rem, 60%); height: 3px; margin: 1.1rem auto 0; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--gold) 20%, oklch(0.97 0.06 92) 50%, var(--gold) 80%, transparent) 0 0 / 200% 100%; animation: shimmer 3.4s linear infinite; }
 /* Carved sandstone pillars down both sides of wide screens */
 @media (min-width: 1180px) {
-  .page-surface::before, .page-surface::after { content: ""; position: absolute; top: 0; bottom: 0; width: 76px; background: linear-gradient(90deg, color-mix(in oklab, var(--maroon-deep) 34%, transparent), transparent 24%, color-mix(in oklab, white 40%, transparent) 46%, transparent 72%, color-mix(in oklab, var(--maroon-deep) 38%, transparent)), radial-gradient(ellipse 15px 27px at 50% 50%, color-mix(in oklab, var(--gold) 55%, transparent) 0 58%, transparent 62%) 0 0 / 76px 168px, radial-gradient(circle 5px at 50% 50%, color-mix(in oklab, var(--maroon) 45%, transparent) 0 90%, transparent) 0 84px / 76px 168px, repeating-linear-gradient(0deg, transparent 0 74px, color-mix(in oklab, var(--gold) 75%, transparent) 74px 77px, transparent 77px 91px, color-mix(in oklab, var(--gold) 75%, transparent) 91px 94px, transparent 94px 168px), var(--sandstone); box-shadow: 0 0 0 1px color-mix(in oklab, var(--gold) 60%, transparent), 0 0 26px color-mix(in oklab, var(--maroon-deep) 26%, transparent); }
+  .page-surface::before, .page-surface::after { content: ""; position: absolute; top: 0; bottom: 0; width: 76px; background: linear-gradient(90deg, color-mix(in oklab, var(--night) 60%, transparent), transparent 24%, color-mix(in oklab, var(--royal-gold) 24%, transparent) 46%, transparent 72%, color-mix(in oklab, var(--night) 60%, transparent)), radial-gradient(ellipse 15px 27px at 50% 50%, color-mix(in oklab, var(--gold) 55%, transparent) 0 58%, transparent 62%) 0 0 / 76px 168px, radial-gradient(circle 5px at 50% 50%, color-mix(in oklab, var(--gold) 45%, transparent) 0 90%, transparent) 0 84px / 76px 168px, repeating-linear-gradient(0deg, transparent 0 74px, color-mix(in oklab, var(--gold) 75%, transparent) 74px 77px, transparent 77px 91px, color-mix(in oklab, var(--gold) 75%, transparent) 91px 94px, transparent 94px 168px), var(--royal-velvet-glow); box-shadow: 0 0 0 1px color-mix(in oklab, var(--gold) 60%, transparent), 0 0 26px color-mix(in oklab, var(--night) 45%, transparent); }
   .page-surface::before { left: 28px; }
   .page-surface::after { right: 28px; }
 }
