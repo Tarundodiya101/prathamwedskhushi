@@ -1,26 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { timeUntil } from "@/lib/countdown";
-import { rsvpSchema } from "@/lib/rsvp-schema";
-import { defaultLanguage, translateInvitation, localizeInvitation, couple_, weddingMoment } from "@/content/wedding";
-
-const base = { guestName: "Asha Patel", phone: "", attending: true, guestCount: 2, message: "" };
-
-describe("RSVP rules", () => {
-  it("accepts a reply with only the required details (phone and message optional)", () => {
-    expect(rsvpSchema.safeParse(base).success).toBe(true);
-  });
-  it("needs a guest name", () => {
-    expect(rsvpSchema.safeParse({ ...base, guestName: " " }).success).toBe(false);
-  });
-  it("needs at least one guest when attending, but none when declining", () => {
-    expect(rsvpSchema.safeParse({ ...base, guestCount: 0 }).success).toBe(false);
-    expect(rsvpSchema.safeParse({ ...base, attending: false, guestCount: 0 }).success).toBe(true);
-  });
-  it("rejects a phone number that is not a number", () => {
-    expect(rsvpSchema.safeParse({ ...base, phone: "call me" }).success).toBe(false);
-    expect(rsvpSchema.safeParse({ ...base, phone: "+91 98765 43210" }).success).toBe(true);
-  });
-});
+import { blessings, defaultLanguage, events, family, gujarati, notes, translateInvitation, localizeInvitation, couple_, venue, weddingMoment } from "@/content/wedding";
 
 describe("countdown", () => {
   it("counts down to Hast Melap, 8:00 PM IST on 24 January 2027", () => {
@@ -39,14 +19,24 @@ describe("countdown", () => {
 });
 
 describe("invitation languages", () => {
-  it("opens in Gujarati by default", () => { expect(defaultLanguage).toBe("gu"); });
+  it("opens in English by default", () => { expect(defaultLanguage).toBe("en"); });
   it("switches supplied names without changing missing family details", () => {
-    expect(localizeInvitation(couple_, "gu").groom.name).toBe("પ્રથમ મિલનભાઈ કરેલિયા");
-    expect(localizeInvitation(couple_, "gu").groom.mother).toBeNull();
+    expect(localizeInvitation(couple_, "gu").groom.name).toBe("પ્રથમ મિલનભાઈ કારેલીયા");
+    expect(localizeInvitation(couple_, "gu").bride.first).toBe("ખુશાલી");
     expect(localizeInvitation(couple_, "en").groom.name).toBe("Pratham Milanbhai Kareliya");
   });
   it("translates the invitation action while keeping English available", () => {
     expect(translateInvitation("Open Invitation", "gu")).toBe("આમંત્રણ ખોલો");
     expect(translateInvitation("Open Invitation", "en")).toBe("Open Invitation");
+  });
+  it("has a Gujarati rendering for every name and detail on the invitation", () => {
+    const strings: string[] = [];
+    const collect = (value: unknown): void => {
+      if (typeof value === "string") { if (!value.startsWith("/") && !value.startsWith("http")) strings.push(value); }
+      else if (Array.isArray(value)) value.forEach(collect);
+      else if (value && typeof value === "object") Object.entries(value).forEach(([key, item]) => { if (key !== "id") collect(item); });
+    };
+    collect([blessings, couple_, events, family, notes, venue.name, venue.address]);
+    expect(strings.filter((text) => !(text in gujarati))).toEqual([]);
   });
 });

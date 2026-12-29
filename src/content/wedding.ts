@@ -10,7 +10,7 @@ import entranceVideo from "@/assets/ram-seated-opening-4k.mp4.asset.json";
 import entrancePoster from "@/assets/temple-opening-clear.jpg.asset.json";
 import entranceFinal from "@/assets/ram-seated-final-4k.jpg.asset.json";
 import skyline from "@/assets/skyline.webp.asset.json";
-import couple from "@/assets/couple-portrait-web.jpg.asset.json";
+import couple from "@/assets/couple-embrace.jpg.asset.json";
 import evGeet from "@/assets/ev-geet.jpg.asset.json";
 import evMandap from "@/assets/ev-mandap.jpg.asset.json";
 import evMamera from "@/assets/ev-mamera.jpg.asset.json";
@@ -18,11 +18,15 @@ import evGarba from "@/assets/ev-garba.jpg.asset.json";
 import evJaan from "@/assets/ev-jaan.jpg.asset.json";
 import evHast from "@/assets/ev-hast.jpg.asset.json";
 import evBhojan from "@/assets/ev-bhojan.jpg.asset.json";
-import holdingHands from "@/assets/couple-holding-hands.jpg.asset.json";
-import carvedPillars from "@/assets/couple-carved-pillars.jpg.asset.json";
-import dancing from "@/assets/couple-dancing.jpg.asset.json";
-import stoneSteps from "@/assets/couple-stone-steps.jpg.asset.json";
-import sunset from "@/assets/couple-sunset.jpg.asset.json";
+import albumEmbrace from "@/assets/album-embrace.jpg.asset.json";
+import albumLakeside from "@/assets/album-lakeside.jpg.asset.json";
+import albumPalace from "@/assets/album-palace.jpg.asset.json";
+import albumPillars from "@/assets/album-pillars.jpg.asset.json";
+import albumLanes from "@/assets/album-lanes.jpg.asset.json";
+import albumVan from "@/assets/album-van.jpg.asset.json";
+import albumHilltop from "@/assets/album-hilltop.jpg.asset.json";
+import albumQuiet from "@/assets/album-quiet.jpg.asset.json";
+import song from "@/assets/mangal-rang.mp3.asset.json";
 
 /**
  * Every word and picture of the invitation lives in this file.
@@ -55,12 +59,27 @@ export const images = {
   ganeshaWide: ganeshaWide.url,
   skyline: skyline.url,
   couple: couple.url,
-  coupleAlt: "Pratham and Khushi sharing a tender moment",
+  coupleAlt: "Pratham and Khushali embracing by the water",
 };
 
+/** Song supplied by the family; starts when the invitation is opened. */
+export const music = { src: song.url };
+
 export const couple_ = {
-  groom: { name: "Pratham Milanbhai Kareliya", first: "Pratham", mother: null, father: null, place: null } as Person,
-  bride: { name: "Khushi Chimanbhai Parmar", first: "Khushi", mother: null, father: null, place: null } as Person,
+  groom: {
+    name: "Pratham Milanbhai Kareliya",
+    first: "Pratham",
+    mother: "Smt. Jyotiben",
+    father: "Late Milanbhai Jayantilal Kareliya",
+    place: "Native of Mota Dadva · now in Surat",
+  } as Person,
+  bride: {
+    name: "Khushali Chimanbhai Parmar",
+    first: "Khushali",
+    mother: "Smt. Jignaben",
+    father: "Shri Chimanbhai Jivrajbhai Parmar",
+    place: "Native of Madhiya · now in Surat",
+  } as Person,
 };
 
 /** Hast Melap: Sunday 24 January 2027, 8:00 PM India time. */
@@ -72,23 +91,21 @@ export const weddingDateShort = "24 · 01 · 2027";
 export const blessings = {
   invocation: "Shree Ganeshay Namah",
   verse: [
-    "O Lord of the curved trunk and mighty form,",
-    "radiant as a million suns,",
-    "bless all our endeavours, always, to be free of obstacles.",
+    "Vakratunda Mahakaya Suryakoti Samaprabha,",
+    "Nirvighnam Kuru Me Deva Sarva-Karyeshu Sarvada.",
   ],
   deities: [
-    "Shri Khodiyar Maa",
-    "Shri Khetaliya Dada",
-    "Shri Brahmani Maa",
-    "Shri Sikotar Maa",
-    "Shri Surapura Pujdada",
+    "Shri Chamunda Maa",
+    "Shri Mahadev",
+    "Shri Surapura Dada",
+    "Shri Khodiyar Mataji",
+    "Shri Vishwakarma",
   ],
 };
 
 export const venue = {
   name: "Crystal Palace Farm",
-  /** City / full address not on the card: awaited. */
-  address: null as string | null,
+  address: "Opposite Vedant Bungalows, Dukhiyana Darbar Road, Mota Varachha, Surat" as string | null,
   /** Google link shared by the family: opens the exact place. */
   directionsUrl: "https://share.google/skkg6GFrNYzpCxCis",
   /** Text Google Maps can pin without doubt (name + city), or null to show no embedded map. */
@@ -114,7 +131,7 @@ export const events: WeddingEvent[] = [
     tithi: "Posh Sud Punam",
     day: "Friday",
     date: "22 January 2027",
-    time: "7:00 PM",
+    time: "9:00 PM",
     venue: "At our residence",
     description: "An evening of traditional wedding songs, music and blessings at home.",
     image: evGeet.url,
@@ -154,14 +171,14 @@ export const events: WeddingEvent[] = [
     image: evGarba.url,
   },
   {
-    id: "jaan-aagman",
-    name: "Jaan Aagman",
+    id: "jaan-prasthan",
+    name: "Jaan Prasthan",
     tithi: "Posh Vad 2",
     day: "Sunday",
     date: "24 January 2027",
-    time: "7:00 PM",
-    venue: "Crystal Palace Farm",
-    description: "The groom's wedding procession arrives and is welcomed with honour.",
+    time: "4:00 PM",
+    venue: "From C-41, Karma Anand, beside Vedant, Dukhiyana Darbar Road",
+    description: "The groom's wedding procession sets out for the venue with music and joy.",
     image: evJaan.url,
   },
   {
@@ -189,20 +206,16 @@ export const events: WeddingEvent[] = [
 ];
 
 export const notes = [
-  "The Aanu ceremony will be held together with the wedding.",
-  "The custom of gifting utensils (Vasan) has been discontinued.",
+  "This invitation reaches you digitally. Kindly accept it as our personal invitation and do join us with your heartfelt blessings.",
 ];
 
 export const family = {
   awaiting: {
     title: "Eagerly Awaiting Your Presence",
-    lead: "Shri Kaushil Chimanbhai Parmar",
+    lead: "Shri Jay Milanbhai Kareliya",
     rows: [
-      ["Shri Ravi Bharatbhai Parmar", "Smt. Mohita Ravi Parmar"],
-      ["Shri Karan Bharatbhai Parmar"],
-      ["Shri Rutvik Bharatbhai Parmar", "Smt. Khushi Rutvik Parmar"],
-      ["Shri Daksh Prakashbhai Parmar", "Kum. Urvi Prakashbhai Parmar"],
-      ["Shri Riyansh Ravibhai Parmar"],
+      ["Shri Yuvraj Rameshbhai Kareliya", "Shri Dev Ajaybhai Kareliya"],
+      ["Bhumi Jaykumar Kareliya", "Kum. Shreya Rameshbhai Kareliya"],
     ],
   },
   groups: [
@@ -210,66 +223,76 @@ export const family = {
       title: "Maternal Family",
       subtitle: "Mosal Paksh",
       names: [
-        "Shri Babubhai Chimanbhai Harsora",
-        "Shri Rajeshbhai Babubhai Harsora",
-        "Shri Meet Rajeshbhai Harsora",
-        "Shri Kantibhai Chimanbhai Harsora",
-        "Shri Jagdishbhai Chimanbhai Harsora",
+        "Shri Pravinbhai Manjibhai Vaghela",
+        "Shri Jigneshbhai Pravinbhai Vaghela",
+        "Shri Rupeshbhai Pravinbhai Vaghela",
+        "Shri Parth Jigneshbhai Vaghela",
       ],
     },
     {
-      title: "Sisters & Brothers-in-law",
-      subtitle: "Ben – Banevi",
-      names: [
-        "Gan. Swa. Ramaben Bharatkumar Panchal (Ahmedabad)",
-        "Gan. Swa. Manjulaben Maheshkumar Solanki (Vadodara)",
-      ],
+      title: "Paternal Aunt & Uncle",
+      subtitle: "Fai – Fuva",
+      names: ["Smt. Ushaben Hasmukhlal Dodiya"],
     },
     {
-      title: "Son-in-law's Family",
-      subtitle: "Jamai Paksh",
-      names: ["Smt. Avniben Kaushalkumar Makwana"],
-    },
-    {
-      title: "Nephew's Side",
+      title: "Nephews' Side",
       subtitle: "Bhanej Paksh",
-      names: ["Shri Vivaan Kaushalkumar Makwana"],
+      names: ["Shri Tarunbhai Hasmukhbhai Dodiya", "Shri Hardikbhai Hasmukhbhai Dodiya"],
     },
   ],
+  /** "Li. Snehadhin": the family members who send the invitation with affection. */
+  elders: {
+    title: "With Affection",
+    subtitle: "Li. Snehadhin",
+    names: [
+      "Late Chhotalal Karshanbhai Kareliya",
+      "Late Shardaben Chhotalal Kareliya",
+      "Late Ranchhodbhai Chhotalal Kareliya",
+      "Gan. Swa. Chandrikaben Ranchhodbhai Kareliya",
+      "Shri Jayantilal Chhotalal Kareliya",
+      "Smt. Chandrikaben Jayantilal Kareliya",
+      "Late Milanbhai Jayantilal Kareliya",
+      "Gan. Swa. Jyotiben Milanbhai Kareliya",
+      "Shri Rameshbhai Jayantilal Kareliya",
+      "Smt. Jalpaben Rameshbhai Kareliya",
+      "Shri Ajaybhai Ranchhodbhai Kareliya",
+      "Smt. Jyotiben Ajaybhai Kareliya",
+      "Shri Rahulbhai Ranchhodbhai Kareliya",
+    ],
+  },
   tahuko: [
     {
       lines: [
-        "I am little Vivaan, bringing a message of love,",
-        "do come, dear guests, to my beloved Masi's wedding!",
+        "Your arrival will fill the flowers with fragrance,",
+        "and birds will soar with joy across the high skies;",
+        "do grace our dear brother's wedding,",
+        "and our hearts will overflow with happiness.",
       ],
-    },
-    {
-      lines: [
-        "I am little Riyansh, with the sweetest words to say,",
-        "I invite you all to my beloved Fai's wedding!",
-      ],
+      by: "Shreya, Yuvraj, Dev, Rajvi, Devangi, Dhyani, Miha, Parth, Shivansh",
     },
   ],
 };
 
-/** Photographs supplied by the family. */
+/** Pre-wedding album pages supplied by the family (all portrait, 9:16). */
 export const gallery = [
-  { src: carvedPillars.url, alt: "Pratham and Khushi beneath carved stone pillars", tall: true },
-  { src: stoneSteps.url, alt: "Pratham and Khushi together on stone steps", tall: false },
-  { src: dancing.url, alt: "Pratham and Khushi dancing beside the water", tall: true },
-  { src: couple.url, alt: images.coupleAlt, tall: true },
-  { src: holdingHands.url, alt: "Pratham and Khushi holding hands", tall: true },
-  { src: sunset.url, alt: "Pratham and Khushi overlooking a fort at sunset", tall: true },
+  { src: albumEmbrace.url, alt: images.coupleAlt },
+  { src: albumLakeside.url, alt: "Pratham and Khushali by the lakeside" },
+  { src: albumPalace.url, alt: "Pratham and Khushali among the palace domes" },
+  { src: albumPillars.url, alt: "Pratham and Khushali beneath carved stone pillars" },
+  { src: albumLanes.url, alt: "Pratham and Khushali strolling through the old city lanes" },
+  { src: albumVan.url, alt: "Pratham and Khushali with a vintage van at dusk" },
+  { src: albumHilltop.url, alt: "Pratham and Khushali on a hilltop" },
+  { src: albumQuiet.url, alt: "Pratham and Khushali sharing a quiet moment" },
 ];
 
 export type InvitationLanguage = "gu" | "en";
-export const defaultLanguage: InvitationLanguage = "gu";
+export const defaultLanguage: InvitationLanguage = "en";
 
 /** Gujarati renderings of the supplied details and invitation copy. */
 export const gujarati: Record<string, string> = {
-  "Pratham": "પ્રથમ", "Khushi": "ખુશી",
-  "Pratham Milanbhai Kareliya": "પ્રથમ મિલનભાઈ કરેલિયા",
-  "Khushi Chimanbhai Parmar": "ખુશી ચીમનભાઈ પરમાર",
+  "Pratham": "પ્રથમ", "Khushali": "ખુશાલી",
+  "Pratham Milanbhai Kareliya": "પ્રથમ મિલનભાઈ કારેલીયા",
+  "Khushali Chimanbhai Parmar": "ખુશાલી ચિમનભાઈ પરમાર",
   "Shree Ganeshay Namah": "શ્રી ગણેશાય નમઃ",
   "With the blessings of Lord Ganesha": "શ્રી ગણેશજીના આશીર્વાદથી",
   "Shubh Vivah": "શુભ વિવાહ", "Open Invitation": "આમંત્રણ ખોલો",
@@ -282,12 +305,19 @@ export const gujarati: Record<string, string> = {
   "Enter our celebration": "અમારી ઉજવણીમાં પધારો",
   "The Wedding Invitation": "લગ્નનું આમંત્રણ",
   "With the divine blessings of": "દિવ્ય આશીર્વાદ સાથે",
-  "O Lord of the curved trunk and mighty form,": "હે વક્રતુંડ અને મહાકાય ગણેશજી,",
-  "radiant as a million suns,": "કરોડો સૂર્ય સમાન તેજસ્વી પ્રભુ,",
-  "bless all our endeavours, always, to be free of obstacles.": "અમારા સર્વ કાર્યો હંમેશાં નિર્વિઘ્ન પૂર્ણ થાય તેવા આશીર્વાદ આપો.",
-  "Shri Khodiyar Maa": "શ્રી ખોડિયાર મા", "Shri Khetaliya Dada": "શ્રી ખેતલિયા દાદા",
-  "Shri Brahmani Maa": "શ્રી બ્રહ્માણી મા", "Shri Sikotar Maa": "શ્રી સિકોતર મા",
-  "Shri Surapura Pujdada": "શ્રી સુરાપુરા પૂજદાદા",
+  "Vakratunda Mahakaya Suryakoti Samaprabha,": "વક્રતુંડ મહાકાય સૂર્યકોટી સમપ્રભઃ ।",
+  "Nirvighnam Kuru Me Deva Sarva-Karyeshu Sarvada.": "નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥",
+  "Shri Chamunda Maa": "શ્રી ચામુંડા માં", "Shri Mahadev": "શ્રી મહાદેવ", "Shri Surapura Dada": "શ્રી સુરાપુરા દાદા",
+  "Shri Khodiyar Mataji": "શ્રી ખોડીયાર માતાજી", "Shri Vishwakarma": "શ્રી વિશ્વકર્મા",
+  "Smt. Jyotiben": "શ્રી જ્યોતિબેન", "Late Milanbhai Jayantilal Kareliya": "સ્વ. મિલનભાઈ જયંતિલાલ કારેલીયા",
+  "Native of Mota Dadva · now in Surat": "મોટા દડવા નિવાસી (હાલ સુરત)",
+  "Smt. Jignaben": "અ.સૌ. જીજ્ઞાબેન", "Shri Chimanbhai Jivrajbhai Parmar": "શ્રી ચિમનભાઈ જીવરાજભાઈ પરમાર",
+  "Native of Madhiya · now in Surat": "માઢીયા નિવાસી (હાલ સુરત)",
+  "Opposite Vedant Bungalows, Dukhiyana Darbar Road, Mota Varachha, Surat": "વેદાંત બંગ્લોઝની સામે, દુઃખીયાના દરબારવાળો રોડ, મોટા વરાછા, સુરત",
+  "From C-41, Karma Anand, beside Vedant, Dukhiyana Darbar Road": "સી-૪૧, કર્માઆનંદ, વેદાંતની બાજુમાં, દુઃખિયાના દરબારવાળા રોડથી",
+  "4:00 PM": "બપોરે ૪:૦૦ વાગ્યે", "Jaan Prasthan": "જાન પ્રસ્થાન",
+  "The groom's wedding procession sets out for the venue with music and joy.": "વરરાજાની જાન હર્ષોલ્લાસ સાથે લગ્ન સ્થળ તરફ પ્રસ્થાન કરશે.",
+  "This invitation reaches you digitally. Kindly accept it as our personal invitation and do join us with your heartfelt blessings.": "અમારા પરિવારના શુભ લગ્ન પ્રસંગનું આમંત્રણ ડિજિટલ રૂપે મોકલીએ છીએ, તો આ આમંત્રણને રૂબરૂ મળ્યા તુલ્ય સમજી અંતરના આશીર્વાદ આપવા જરૂરથી પધારશોજી.",
   "Until Two Souls Become One": "બે આત્માના મિલનને હવે",
   "Together With Their Families": "પરિવારના આશીર્વાદ સાથે",
   "request the honour of your presence at the wedding ceremony on": "લગ્ન સમારંભમાં આપની સ્નેહભરી ઉપસ્થિતિની અપેક્ષા સાથે",
@@ -298,55 +328,52 @@ export const gujarati: Record<string, string> = {
   "Crystal Palace Farm": "ક્રિસ્ટલ પેલેસ ફાર્મ", "At our residence": "અમારા નિવાસસ્થાને",
   "7:00 PM": "સાંજે ૭:૦૦ વાગ્યે", "7:30 AM": "સવારે ૭:૩૦ વાગ્યે", "3:00 PM": "બપોરે ૩:૦૦ વાગ્યે", "9:00 PM": "રાત્રે ૯:૦૦ વાગ્યે", "8:00 PM": "રાત્રે ૮:૦૦ વાગ્યે",
   "Geet Gunjan": "ગીત ગુંજન", "Mandap Muhurat & Ganesh Sthapana": "મંડપ મુહૂર્ત અને ગણેશ સ્થાપના",
-  "Mamera": "મામેરું", "Ras Garba": "રાસ ગરબા", "Jaan Aagman": "જાન આગમન", "Bhojan Samarambh": "ભોજન સમારંભ", "Hast Melap": "હસ્તમેળાપ",
+  "Mamera": "મામેરું", "Ras Garba": "રાસ ગરબા", "Bhojan Samarambh": "ભોજન સમારંભ", "Hast Melap": "હસ્તમેળાપ",
   "Posh Sud Punam": "પોષ સુદ પૂનમ", "Posh Vad 1": "પોષ વદ ૧", "Posh Vad 2": "પોષ વદ ૨",
   "An evening of traditional wedding songs, music and blessings at home.": "પરંપરાગત લગ્નગીતો, સંગીત અને આશીર્વાદથી સજેલી સ્નેહભરી સાંજ.",
   "The mandap is consecrated and Lord Ganesha is invoked to bless the celebrations. You are warmly requested to grace the occasion.": "શ્રી ગણેશજીના આશીર્વાદ સાથે મંડપની શુભ સ્થાપના. આ શુભ પ્રસંગે પધારવા ભાવભર્યું આમંત્રણ.",
   "A cherished tradition of love, gifts and blessings from the maternal family.": "મોસાળ પક્ષના સ્નેહ, ભેટ અને આશીર્વાદની પરંપરાગત ઉજવણી.",
   "A night of garba, dandiya and joyful dancing with family and friends.": "પરિવાર અને મિત્રો સાથે ગરબા, દાંડિયા અને આનંદથી ભરપૂર રાત.",
-  "The groom's wedding procession arrives and is welcomed with honour.": "વરરાજાની જાનનું હર્ષ અને સન્માનપૂર્વક સ્વાગત.",
   "The wedding feast. You are warmly requested to join us for dinner.": "લગ્નના શુભ પ્રસંગે ભોજન સમારંભમાં પધારવા સ્નેહભર્યું આમંત્રણ.",
   "The sacred joining of hands, as two souls are united in marriage.": "બે હૃદયને લગ્નના પવિત્ર બંધનમાં જોડતો શુભ હસ્તમેળાપ.",
-  "The Aanu ceremony will be held together with the wedding.": "આણું લગ્ન સાથે જ યોજાશે.",
-  "The custom of gifting utensils (Vasan) has been discontinued.": "વાસણ આપવાનો રિવાજ બંધ રાખેલ છે.",
-  "Join Us in Celebration": "અમારી ખુશીમાં સહભાગી થાઓ", "The Celebrations": "માંગલિક અવસરો", "Kindly Note": "ખાસ નોંધ",
+  "Join Us in Celebration": "અમારી ખુશીમાં સહભાગી થાઓ", "The Celebrations": "માંગલિક પ્રસંગો", "Kindly Note": "ખાસ નોંધ",
   "The Groom To Be": "વરરાજા", "The Bride To Be": "વધૂ", "S/o": "સુપુત્ર", "D/o": "સુપુત્રી",
   "Name": "નામ", "Mother's name": "માતાનું નામ", "Father's name": "પિતાનું નામ",
   "to be announced": "વિગતો ટૂંક સમયમાં", "Native place — to be announced": "મૂળ વતન — વિગતો ટૂંક સમયમાં",
   "May all be happy and blessed": "સૌ સુખી અને આશીર્વાદિત રહે",
   "Eagerly Awaiting Your Presence": "દર્શનાભિલાષી", "With Love From Our Family": "અમારા પરિવાર તરફથી સ્નેહપૂર્વક",
-  "Maternal Family": "મોસાળ પક્ષ", "Mosal Paksh": "મોસાળ પક્ષ", "Sisters & Brothers-in-law": "બેન – બનેવી", "Ben – Banevi": "બેન – બનેવી",
-  "Son-in-law's Family": "જમાઈ પક્ષ", "Jamai Paksh": "જમાઈ પક્ષ", "Nephew's Side": "ભાણેજ પક્ષ", "Bhanej Paksh": "ભાણેજ પક્ષ",
-  "Shri Kaushil Chimanbhai Parmar": "શ્રી કૌશિલ ચીમનભાઈ પરમાર",
-  "Shri Ravi Bharatbhai Parmar": "શ્રી રવિ ભરતભાઈ પરમાર", "Smt. Mohita Ravi Parmar": "શ્રીમતી મોહિતા રવિ પરમાર",
-  "Shri Karan Bharatbhai Parmar": "શ્રી કરણ ભરતભાઈ પરમાર", "Shri Rutvik Bharatbhai Parmar": "શ્રી ઋત્વિક ભરતભાઈ પરમાર", "Smt. Khushi Rutvik Parmar": "શ્રીમતી ખુશી ઋત્વિક પરમાર",
-  "Shri Daksh Prakashbhai Parmar": "શ્રી દક્ષ પ્રકાશભાઈ પરમાર", "Kum. Urvi Prakashbhai Parmar": "કુ. ઉર્વી પ્રકાશભાઈ પરમાર", "Shri Riyansh Ravibhai Parmar": "શ્રી રિયાંશ રવિભાઈ પરમાર",
-  "Shri Babubhai Chimanbhai Harsora": "શ્રી બાબુભાઈ ચીમનભાઈ હરસોરા", "Shri Rajeshbhai Babubhai Harsora": "શ્રી રાજેશભાઈ બાબુભાઈ હરસોરા", "Shri Meet Rajeshbhai Harsora": "શ્રી મીત રાજેશભાઈ હરસોરા", "Shri Kantibhai Chimanbhai Harsora": "શ્રી કાંતિભાઈ ચીમનભાઈ હરસોરા", "Shri Jagdishbhai Chimanbhai Harsora": "શ્રી જગદીશભાઈ ચીમનભાઈ હરસોરા",
-  "Gan. Swa. Ramaben Bharatkumar Panchal (Ahmedabad)": "ગં. સ્વ. રમાબેન ભરતકુમાર પંચાલ (અમદાવાદ)", "Gan. Swa. Manjulaben Maheshkumar Solanki (Vadodara)": "ગં. સ્વ. મંજુલાબેન મહેશકુમાર સોલંકી (વડોદરા)",
-  "Smt. Avniben Kaushalkumar Makwana": "શ્રીમતી અવનીબેન કૌશલકુમાર મકવાણા", "Shri Vivaan Kaushalkumar Makwana": "શ્રી વિવાન કૌશલકુમાર મકવાણા",
-  "Tahuko · A Sweet Little Call": "ટહુકો · નાનકડી પ્રેમભરી વિનંતી",
-  "I am little Vivaan, bringing a message of love,": "હું નાનકડો વિવાન, લાવ્યો છું પ્રેમનો સંદેશ,",
-  "do come, dear guests, to my beloved Masi's wedding!": "મારી વહાલી માસીના લગ્નમાં જરૂર પધારજો!",
-  "I am little Riyansh, with the sweetest words to say,": "હું નાનકડો રિયાંશ, કરું છું મીઠી વિનંતી,",
-  "I invite you all to my beloved Fai's wedding!": "મારી વહાલી ફઈના લગ્નમાં સૌ જરૂર પધારજો!",
+  "Maternal Family": "મોસાળ પક્ષ", "Mosal Paksh": "મોસાળ પક્ષ", "Paternal Aunt & Uncle": "ફઈ – ફુવા", "Fai – Fuva": "ફઈ – ફુવા",
+  "Nephews' Side": "ભાણેજ પક્ષ", "Bhanej Paksh": "ભાણેજ પક્ષ", "With Affection": "લી. સ્નેહાધિન", "Li. Snehadhin": "લી. સ્નેહાધિન",
+  "Shri Jay Milanbhai Kareliya": "શ્રી જય મિલનભાઈ કારેલીયા", "Shri Yuvraj Rameshbhai Kareliya": "શ્રી યુવરાજ રમેશભાઈ કારેલીયા",
+  "Shri Dev Ajaybhai Kareliya": "શ્રી દેવ અજયભાઈ કારેલીયા", "Bhumi Jaykumar Kareliya": "ભુમી જયકુમાર કારેલીયા", "Kum. Shreya Rameshbhai Kareliya": "કુ. શ્રેયા રમેશભાઈ કારેલીયા",
+  "Shri Pravinbhai Manjibhai Vaghela": "શ્રી પ્રવિણભાઈ મનજીભાઈ વાઘેલા", "Shri Jigneshbhai Pravinbhai Vaghela": "શ્રી જીગ્નેશભાઈ પ્રવિણભાઈ વાઘેલા",
+  "Shri Rupeshbhai Pravinbhai Vaghela": "શ્રી રૂપેશભાઈ પ્રવિણભાઈ વાઘેલા", "Shri Parth Jigneshbhai Vaghela": "શ્રી પાર્થ જીગ્નેશભાઈ વાઘેલા",
+  "Smt. Ushaben Hasmukhlal Dodiya": "અ.સૌ. ઉષાબેન હસમુખલાલ ડોડિયા",
+  "Shri Tarunbhai Hasmukhbhai Dodiya": "શ્રી તરૂણભાઈ હસમુખભાઈ ડોડિયા", "Shri Hardikbhai Hasmukhbhai Dodiya": "શ્રી હાર્દિકભાઈ હસમુખભાઈ ડોડિયા",
+  "Late Chhotalal Karshanbhai Kareliya": "સ્વ. છોટાલાલ કરશનભાઈ કારેલીયા", "Late Shardaben Chhotalal Kareliya": "સ્વ. શારદાબેન છોટાલાલ કારેલીયા",
+  "Late Ranchhodbhai Chhotalal Kareliya": "સ્વ. રણછોડભાઈ છોટાલાલ કારેલીયા", "Gan. Swa. Chandrikaben Ranchhodbhai Kareliya": "ગં.સ્વ. ચંદ્રિકાબેન રણછોડભાઈ કારેલીયા",
+  "Shri Jayantilal Chhotalal Kareliya": "શ્રી જયંતિલાલ છોટાલાલ કારેલીયા", "Smt. Chandrikaben Jayantilal Kareliya": "અ.સૌ. ચંદ્રિકાબેન જયંતિલાલ કારેલીયા",
+  "Gan. Swa. Jyotiben Milanbhai Kareliya": "ગં.સ્વ. જ્યોતિબેન મિલનભાઈ કારેલીયા",
+  "Shri Rameshbhai Jayantilal Kareliya": "શ્રી રમેશભાઈ જયંતિલાલ કારેલીયા", "Smt. Jalpaben Rameshbhai Kareliya": "અ.સૌ. જલ્પાબેન રમેશભાઈ કારેલીયા",
+  "Shri Ajaybhai Ranchhodbhai Kareliya": "શ્રી અજયભાઈ રણછોડભાઈ કારેલીયા", "Smt. Jyotiben Ajaybhai Kareliya": "અ.સૌ. જ્યોતિબેન અજયભાઈ કારેલીયા",
+  "Shri Rahulbhai Ranchhodbhai Kareliya": "શ્રી રાહુલભાઈ રણછોડભાઈ કારેલીયા",
+  "Tahuko · A Sweet Little Call": "ટહુકો",
+  "Your arrival will fill the flowers with fragrance,": "થશે આપનું આગમન તો ફૂલોમાં સુગંધ પુરાઈ જશે,",
+  "and birds will soar with joy across the high skies;": "ઊંચેરા આભમાં ખુશીથી પક્ષીઓ લહેરાઈ જશે,",
+  "do grace our dear brother's wedding,": "આપ પધારશો અમારા ભાઈના લગ્નમાં",
+  "and our hearts will overflow with happiness.": "તો ખુશીથી હૈયું હરખાઈ જશે.....",
+  "Shreya, Yuvraj, Dev, Rajvi, Devangi, Dhyani, Miha, Parth, Shivansh": "શ્રેયા, યુવરાજ, દેવ, રાજવી, દેવાંગી, ધ્યાનિ, મિહા, પાર્થ, શિવાંશ",
   "Moments to Treasure": "યાદોના અમૂલ્ય પળો", "Gallery": "અમારી યાદો",
-  "Pratham and Khushi sharing a tender moment": "પ્રથમ અને ખુશીની પ્રેમભરી પળ",
-  "Pratham and Khushi beneath carved stone pillars": "કોતરણીવાળા સ્તંભો વચ્ચે પ્રથમ અને ખુશી",
-  "Pratham and Khushi together on stone steps": "પથ્થરનાં પગથિયાં પર પ્રથમ અને ખુશી",
-  "Pratham and Khushi dancing beside the water": "જળકિનારે નૃત્ય કરતા પ્રથમ અને ખુશી",
-  "Pratham and Khushi holding hands": "હાથમાં હાથ રાખતા પ્રથમ અને ખુશી",
-  "Pratham and Khushi overlooking a fort at sunset": "સૂર્યાસ્ત સમયે કિલ્લા પાસે પ્રથમ અને ખુશી",
+  "Pratham and Khushali embracing by the water": "જળકિનારે એકબીજાને ભેટતા પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali by the lakeside": "તળાવના કિનારે પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali among the palace domes": "મહેલના ગુંબજો વચ્ચે પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali beneath carved stone pillars": "કોતરણીવાળા સ્તંભો વચ્ચે પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali strolling through the old city lanes": "જૂના શહેરની ગલીઓમાં ફરતા પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali with a vintage van at dusk": "સંધ્યા સમયે જૂની વાન સાથે પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali on a hilltop": "ટેકરીની ટોચ પર પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali sharing a quiet moment": "પ્રથમ અને ખુશાલીની શાંત, પ્રેમભરી પળ",
+  "Play music": "સંગીત ચાલુ કરો", "Pause music": "સંગીત બંધ કરો",
   "Enlarge": "મોટું જુઓ", "Previous photo": "અગાઉનો ફોટો", "Next photo": "આગળનો ફોટો", "Photo": "ફોટો", "of": "માંથી",
-  "Kindly Respond": "આપનો પ્રતિભાવ જણાવશો", "RSVP": "આપની ઉપસ્થિતિ",
-  "Your presence would make our celebration complete. Please let us know if you can join us.": "આપની ઉપસ્થિતિથી અમારી ઉજવણી પૂર્ણ થશે. આપ પધારી શકશો કે નહીં તે જણાવશો.",
-  "Will you join us?": "શું આપ પધારશો?", "Joyfully Accept": "આનંદથી પધારીશું", "Can't wait to be there": "મળવા આતુર છીએ", "Regretfully Decline": "પધારી શકીશું નહીં", "Will be there in spirit": "અમારા આશીર્વાદ સાથે છે",
-  "Your Name": "આપનું નામ", "Full name": "પૂરું નામ", "Phone (optional)": "ફોન (વૈકલ્પિક)", "Mobile number": "મોબાઇલ નંબર", "Number of Guests": "મહેમાનોની સંખ્યા", "Fewer guests": "મહેમાનો ઓછા કરો", "More guests": "મહેમાનો વધારો",
-  "Message (optional)": "સંદેશ (વૈકલ્પિક)", "A little note for the couple": "યુગલ માટે સ્નેહભર્યો સંદેશ", "Sending": "મોકલી રહ્યા છીએ", "Send RSVP": "પ્રતિભાવ મોકલો", "Thank you,": "આભાર,",
-  "Your reply has reached us. We look forward to welcoming you with love.": "આપનો પ્રતિભાવ મળ્યો છે. આપનું સ્નેહપૂર્વક સ્વાગત કરવા અમે આતુર છીએ.",
-  "Your reply has reached us. You will be missed, and your blessings mean the world to us.": "આપનો પ્રતિભાવ મળ્યો છે. આપની ખોટ વર્તાશે અને આપના આશીર્વાદ અમારા માટે અમૂલ્ય છે.",
-  "Please enter your name": "કૃપા કરીને આપનું નામ લખો", "Name is too long": "નામ ખૂબ લાંબું છે", "Phone number is too long": "ફોન નંબર ખૂબ લાંબો છે", "Please enter a valid phone number": "કૃપા કરીને સાચો ફોન નંબર લખો", "Message is too long": "સંદેશ ખૂબ લાંબો છે", "Please tell us how many guests are coming": "કેટલા મહેમાનો પધારશે તે જણાવો", "At most 20 guests": "વધુમાં વધુ ૨૦ મહેમાનો",
-  "Please choose a response": "કૃપા કરીને આપનો પ્રતિભાવ પસંદ કરો",
-  "We could not save your reply just now. Please try again in a moment.": "હમણાં આપનો પ્રતિભાવ સાચવી શકાયો નથી. થોડી વારમાં ફરી પ્રયત્ન કરશો.",
   "Please Join Us": "અવશ્ય પધારશો", "With the blessings of our families and elders,": "પરિવાર અને વડીલોના આશીર્વાદ સાથે,", "we invite you to celebrate with us": "અમારી ઉજવણીમાં પધારવા સ્નેહભર્યું આમંત્રણ",
   "Your presence will make our day even more special. We cannot wait to celebrate with you.": "આપની ઉપસ્થિતિ આ દિવસને વધુ ખાસ બનાવશે. આપની સાથે ઉજવણી કરવા અમે આતુર છીએ.",
   "Find Your Way to Us": "શુભ પ્રસંગનું સ્થળ", "Full address — to be announced": "સંપૂર્ણ સરનામું — વિગતો ટૂંક સમયમાં", "Tap below to open the venue in Google Maps and start your journey.": "સ્થળનું નકશામાં સ્થાન અને માર્ગ જોવા નીચે ક્લિક કરો.", "Get Directions": "માર્ગ જુઓ",

@@ -32,6 +32,4 @@ use the editor.
 ## Project rules
 
 - All invitation wording, names, dates, events and image references live in `src/content/wedding.ts`; components read from it and never hard-code personal details. Why: details arrive piecemeal from the family and must change in one place. A `null` value renders a marked "to be announced" line.
-- RSVP replies are written only through the `submitRsvp` server function (service credentials); the `rsvps` table has no browser-facing policies. Why: guests must never be able to read other replies.
-
-- Invitation translations remain in `src/content/wedding.ts` and are selected through `InvitationLanguageProvider`; preserve the same data and RSVP rules in both languages. Why: one source of truth prevents details diverging between English and Gujarati.
+- Invitation translations remain in `src/content/wedding.ts` and are selected through `InvitationLanguageProvider`; preserve the same data in both languages. Why: one source of truth prevents details diverging between English and Gujarati.

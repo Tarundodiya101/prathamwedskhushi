@@ -27,9 +27,9 @@ export function Gallery() {
   return (
     <Section id="gallery" border>
       <SectionHeading label="Moments to Treasure" title="Gallery" />
-      <div className="mt-12 columns-2 gap-3 sm:columns-3 sm:gap-4">
+      <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {gallery.map((item, i) => (
-          <Reveal tilt key={item.src} delay={(i % 3) * 0.08} className="mb-3 break-inside-avoid sm:mb-4">
+          <Reveal tilt key={item.src} delay={(i % 4) * 0.08} className="min-w-0">
             <button
               type="button"
               onClick={() => setOpen(i)}
@@ -41,7 +41,9 @@ export function Gallery() {
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className={`${item.tall ? "aspect-[2/3]" : "aspect-[3/2]"} w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110`}
+                  width={1080}
+                  height={1920}
+                  className="aspect-[9/16] w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                 />
               </span>
             </button>

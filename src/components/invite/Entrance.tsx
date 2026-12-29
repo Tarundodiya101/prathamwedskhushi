@@ -4,7 +4,7 @@ import { ArrowDown, Sparkles } from "lucide-react";
 import { useInvitation } from "./Language";
 
 /** Play the generated 4K temple journey once before revealing the invitation. */
-export function Entrance({ onOpened }: { onOpened: () => void }) {
+export function Entrance({ onOpened, onBegin }: { onOpened: () => void; onBegin?: () => void }) {
   const { couple_, images, weddingDateLong, weddingDay, t } = useInvitation();
   const reduce = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -21,6 +21,7 @@ export function Entrance({ onOpened }: { onOpened: () => void }) {
   };
   const play = () => {
     window.scrollTo(0, 0);
+    onBegin?.();
     if (reduce) { finish(); return; }
     const video = videoRef.current;
     if (!video) return;

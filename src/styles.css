@@ -229,13 +229,14 @@
 .language-switch { position: fixed; right: max(.6rem, env(safe-area-inset-right)); top: max(.6rem, env(safe-area-inset-top)); z-index: 80; display: flex; padding: 2px; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); border-radius: 2rem; background: color-mix(in oklab, var(--maroon-deep) 78%, transparent); backdrop-filter: blur(6px); }
 .language-switch button { padding: .12rem .5rem; border-radius: 1.5rem; font: 600 .66rem/1.5 "Noto Sans Gujarati", sans-serif; letter-spacing: .04em; color: var(--gold-soft); }
 .language-switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--maroon-deep); }
+.music-toggle { position: fixed; right: max(.6rem, env(safe-area-inset-right)); bottom: max(.8rem, env(safe-area-inset-bottom)); z-index: 80; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); border-radius: 50%; background: color-mix(in oklab, var(--maroon-deep) 82%, transparent); color: var(--gold-soft); backdrop-filter: blur(6px); }
 .invitation-language[lang="gu"] { --font-display: "Noto Serif Gujarati", serif; --font-label: "Noto Sans Gujarati", sans-serif; --font-sans: "Noto Sans Gujarati", sans-serif; font-family: var(--font-display); }
 .invitation-language[lang="gu"] .label-caps { letter-spacing: .035em; font-size: .85rem; line-height: 1.9; }
 .invitation-language[lang="gu"] h2, .invitation-language[lang="gu"] h3 { line-height: 1.65; }
 .invitation-language[lang="gu"] .italic { font-style: normal; }
 .label-caps { letter-spacing: .18em; font-size: .78rem; }
 .card-frame { border-radius: .3rem; box-shadow: 0 2px 0 var(--gold-soft), 0 8px 0 -4px var(--border), var(--shadow-card); }
-@media (min-width: 1000px) { #celebrations ol { max-width: 70rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } #celebrations ol > li { margin: 0; } }
+@media (min-width: 1000px) { #celebrations ol { max-width: 70rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } #celebrations ol > li { margin: 0; } #celebrations ol > li > div, #celebrations ol article { height: 100%; } #celebrations ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; width: 100%; max-width: 34rem; justify-self: center; } }
 
 /* ---------- Ayodhya opening ---------- */
 .ayodhya { position: relative; isolation: isolate; width: 100%; height: 100svh; height: 100dvh; overflow: clip; perspective: 1400px; background: var(--night); color: var(--primary-foreground); }

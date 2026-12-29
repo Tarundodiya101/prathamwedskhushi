@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { couple_, images, venue } from "@/content/wedding";
+import { Volume2, VolumeX } from "lucide-react";
+import { couple_, images, music, venue } from "@/content/wedding";
 import { InvitationLanguageProvider, useInvitation } from "@/components/invite/Language";
 import { CoupleCard } from "@/components/invite/CoupleCard";
 import { Countdown } from "@/components/invite/Countdown";
@@ -10,13 +11,12 @@ import { PetalCanvas } from "@/components/invite/PetalCanvas";
 import { EventsSection } from "@/components/invite/EventsSection";
 import { FamilySection } from "@/components/invite/FamilySection";
 import { Gallery } from "@/components/invite/Gallery";
-import { RsvpSection } from "@/components/invite/RsvpSection";
 import { ScratchReveal } from "@/components/invite/ScratchReveal";
 import { Closing, JoinUsCard, VenueSection } from "@/components/invite/VenueClosing";
 
-const title = "Pratham & Khushi · Wedding Invitation · 24 January 2027";
+const title = "Pratham & Khushali · Wedding Invitation · 24 January 2027";
 const description =
-  "With the blessings of our families, you are invited to the wedding of Pratham Milanbhai Kareliya and Khushi Chimanbhai Parmar on 24 January 2027 at Crystal Palace Farm.";
+  "With the blessings of our families, you are invited to the wedding of Pratham Milanbhai Kareliya and Khushali Chimanbhai Parmar on 24 January 2027 at Crystal Palace Farm, Mota Varachha, Surat.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,13 +39,30 @@ const calendarUrl =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
   `&text=${encodeURIComponent(`${couple_.groom.first ?? "Groom"} & ${couple_.bride.first ?? "Bride"} — Wedding`)}` +
   "&dates=20270124T143000Z/20270124T183000Z" +
-  `&location=${encodeURIComponent(venue.name)}` +
-  `&details=${encodeURIComponent("Hast Melap at 8:00 PM. Jaan Aagman and dinner from 7:00 PM.")}`;
+  `&location=${encodeURIComponent([venue.name, venue.address].filter(Boolean).join(", "))}` +
+  `&details=${encodeURIComponent("Hast Melap at 8:00 PM. Dinner from 7:00 PM.")}`;
 
 function Index() {
   const { blessings, weddingDateLong, t } = useInvitation();
   const [opened, setOpened] = useState(false);
   const onOpened = useCallback(() => setOpened(true), []);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [musicOn, setMusicOn] = useState(false);
+  const [musicShown, setMusicShown] = useState(false);
+  // The song starts with the guest's tap on "Open Invitation"; browsers block sound before that.
+  const startMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    setMusicShown(true);
+    audio.volume = 0.6;
+    void audio.play().catch(() => setMusicOn(false));
+  }, []);
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) void audio.play().catch(() => setMusicOn(false));
+    else audio.pause();
+  };
 
   // The invitation stays "sealed" on the opening screen until it is opened.
   useEffect(() => {
@@ -65,7 +82,13 @@ function Index() {
     <main>
       {/* Rose petals drift over every page of the invitation, from the opening to the closing. */}
       <PetalCanvas ambient={14} className="fixed z-40 h-screen w-screen" />
-      <Entrance onOpened={onOpened} />
+      <audio ref={audioRef} src={music.src} loop preload="none" onPlay={() => setMusicOn(true)} onPause={() => setMusicOn(false)} />
+      {musicShown && (
+        <button type="button" className="music-toggle" onClick={toggleMusic} aria-label={t(musicOn ? "Pause music" : "Play music")} aria-pressed={musicOn}>
+          {musicOn ? <Volume2 className="size-4" aria-hidden="true" /> : <VolumeX className="size-4" aria-hidden="true" />}
+        </button>
+      )}
+      <Entrance onOpened={onOpened} onBegin={startMusic} />
 
       <div inert={!opened} aria-hidden={!opened}>
         <Section id="blessings" border>
@@ -111,7 +134,6 @@ function Index() {
         <EventsSection />
         <FamilySection />
         <Gallery />
-        <RsvpSection />
         <JoinUsCard />
         <VenueSection />
         <Closing />

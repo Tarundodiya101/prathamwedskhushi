@@ -16,7 +16,7 @@ function PersonBlock({ label, person, relation }: { label: string; person: Perso
   return (
     <div className="text-center">
       <p className="label-caps text-gold">{t(label)}</p>
-      <h3 className="mt-3 font-display text-4xl font-medium leading-tight text-maroon sm:text-5xl">
+      <h3 className="mt-3 font-display text-4xl font-medium leading-tight text-balance text-maroon">
         {person.name ?? <Awaited>{t("Name")}</Awaited>}
       </h3>
       <div className="mt-4 space-y-1.5 text-lg text-foreground">
@@ -56,8 +56,8 @@ export function CoupleCard() {
             src={images.couple}
             alt={images.coupleAlt}
             loading="lazy"
-            width={1280}
-            height={1920}
+            width={720}
+            height={1080}
             className="aspect-[2/3] w-full object-cover"
           />
         </div>
