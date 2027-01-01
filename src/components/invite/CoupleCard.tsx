@@ -11,12 +11,12 @@ function Awaited({ children }: { children: string }) {
   );
 }
 
-function PersonBlock({ label, person, relation }: { label: string; person: Person; relation: string }) {
+function PersonBlock({ label, person, relation, bride = false }: { label: string; person: Person; relation: string; bride?: boolean }) {
   const { t } = useInvitation();
   return (
     <div className="text-center">
       <p className="label-caps text-gold">{t(label)}</p>
-      <h3 className="mt-3 font-display text-5xl font-semibold leading-tight text-balance text-maroon">
+      <h3 className={`mt-3 font-display text-5xl font-semibold leading-tight text-balance text-maroon${bride ? " bride-name" : ""}`}>
         {person.first ?? <Awaited>{t("Name")}</Awaited>}
       </h3>
       <div className="couple-details mt-4 space-y-1.5 text-base text-foreground">
@@ -48,7 +48,7 @@ export function CoupleCard() {
             <span className="font-display text-4xl text-maroon">&amp;</span>
             <span className="h-px flex-1 bg-gold/50" />
           </div>
-          <PersonBlock label="The Bride To Be" person={couple_.bride} relation="D/o" />
+          <PersonBlock label="The Bride To Be" person={couple_.bride} relation="D/o" bride />
           <p className="mt-9 text-center font-display text-xl italic text-maroon">{t("May all be happy and blessed")}</p>
         </div>
         <div className="relative">
