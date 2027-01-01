@@ -9,7 +9,20 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Photos, video and music are stored on Lovable's media CDN and referenced by the
+// relative path /__l5e/assets-v1/*. Inside Lovable that path is served automatically;
+// on a local machine nothing answers it, so forward it to the published site.
+const MEDIA_ORIGIN = "https://prathamwedskhushi.lovable.app";
+const insideLovable =
+  process.env["LOVABLE_SANDBOX"] === "1" || !!process.env["LOVABLE_PREVIEW_HOST"];
+const localMediaProxy = {
+  "/__l5e/assets-v1": { target: MEDIA_ORIGIN, changeOrigin: true, secure: true },
+};
+
 export default defineConfig({
+  ...(insideLovable
+    ? {}
+    : { vite: { server: { proxy: localMediaProxy }, preview: { proxy: localMediaProxy } } }),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

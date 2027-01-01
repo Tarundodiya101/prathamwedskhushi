@@ -12,14 +12,23 @@ Open your project in the [Lovable editor](https://lovable.dev) and keep building
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Run it on your own computer with Node.js 20.19+ or 22.12+.
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Then open the address printed in the terminal (normally http://localhost:8080).
+
+- Keep the `.env` file that comes with the project; it holds the public backend settings.
+- Photos, the opening video and the music are stored on Lovable's media CDN. When the
+  project runs locally they are fetched from the published site
+  (`MEDIA_ORIGIN` in `vite.config.ts`), so an internet connection is needed and the site
+  must stay published.
+- Other commands: `npm run build` (production build), `npm test` (tests).
 
 ## Built with
 

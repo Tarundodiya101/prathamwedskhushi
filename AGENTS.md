@@ -35,3 +35,5 @@ use the editor.
 - Invitation translations remain in `src/content/wedding.ts` and are selected through `InvitationLanguageProvider`; preserve the same data in both languages. Why: one source of truth prevents details diverging between English and Gujarati.
 
 - The sitemap derives public pages from the router via `src/lib/sitemap.ts`; every route declares its sitemap eligibility. Why: new pages stay synchronized without manual URL lists.
+
+- Local runs (outside Lovable) proxy `/__l5e/assets-v1/*` to the published site via `vite.config.ts`; keep media as CDN asset pointers rather than committing files. Why: media paths are relative and only Lovable serves them.
