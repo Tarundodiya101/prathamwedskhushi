@@ -16,7 +16,7 @@ function PersonBlock({ label, person, relation, bride = false }: { label: string
   return (
     <div className="text-center">
       <p className="label-caps text-gold">{t(label)}</p>
-      <h3 className={`mt-3 font-display text-5xl font-semibold leading-tight text-balance text-maroon${bride ? " bride-name" : ""}`}>
+      <h3 className={`mt-3 font-display text-5xl font-semibold leading-tight text-balance text-maroon ${bride ? "bride-name" : "groom-name"}`}>
         {person.first ?? <Awaited>{t("Name")}</Awaited>}
       </h3>
       <div className="couple-details mt-4 space-y-1.5 text-base text-foreground">
