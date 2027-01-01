@@ -31,7 +31,7 @@ export function Entrance({ onOpened, onBegin }: { onOpened: () => void; onBegin?
 
   const names = (
     <h1 className="ay-names">
-      <span>{couple_.groom.first ?? ""}</span> <span className="ay-amp">&amp;</span> <span>{couple_.bride.first ?? ""}</span>
+      <span>{couple_.groom.first ?? ""}</span> <span className="ay-amp">&amp;</span> <span className="ay-bride">{couple_.bride.first ?? ""}</span>
     </h1>
   );
 

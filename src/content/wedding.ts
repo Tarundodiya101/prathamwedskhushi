@@ -19,7 +19,7 @@ import momentOldCity from "@/assets/moment-old-city.jpg.asset.json";
 import momentPigeons from "@/assets/moment-pigeons.jpg.asset.json";
 import momentFlowingDupatta from "@/assets/moment-flowing-dupatta.jpg.asset.json";
 import momentDesertEmbrace from "@/assets/moment-desert-embrace.jpg.asset.json";
-import shareImage from "@/assets/wedding-share.jpg.asset.json";
+import shareImage from "@/assets/wedding-share-temple.jpg.asset.json";
 import evGeet from "@/assets/ev-geet.jpg.asset.json";
 import evMandap from "@/assets/ev-mandap.jpg.asset.json";
 import evMamera from "@/assets/ev-mamera.jpg.asset.json";
@@ -268,11 +268,12 @@ export const gallery = [
 ];
 
 export const seo = {
+  siteName: "Pratham & Khushali",
   title: "Pratham & Khushali · Wedding Invitation · 24 January 2027",
   description: "Join Pratham Kareliya and Khushali Parmar for their wedding on 24 January 2027 at Crystal Palace Farm, Mota Varachha, Surat. View ceremonies, family blessings, photos and venue directions.",
   url: "https://prathamwedskhushi.lovable.app/",
   shareImage: shareImage.url,
-  shareAlt: "Pratham and Khushali sharing a smile",
+  shareAlt: "Pratham and Khushali together beneath carved sandstone pillars",
 };
 
 export type InvitationLanguage = "gu" | "en";

@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: seo.title },
       { property: "og:description", content: seo.description },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: seo.siteName },
       { property: "og:url", content: seo.url },
       { property: "og:image", content: new URL(seo.shareImage, seo.url).href },
       { property: "og:image:width", content: "1200" },
