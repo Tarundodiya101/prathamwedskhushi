@@ -10,7 +10,13 @@ import entranceVideo from "@/assets/ram-seated-opening-4k.mp4.asset.json";
 import entrancePoster from "@/assets/temple-opening-clear.jpg.asset.json";
 import entranceFinal from "@/assets/ram-seated-final-4k.jpg.asset.json";
 import skyline from "@/assets/skyline.webp.asset.json";
-import couple from "@/assets/couple-embrace.jpg.asset.json";
+import couple from "@/assets/moment-embrace.jpg.asset.json";
+import momentTempleWalk from "@/assets/moment-temple-walk.jpg.asset.json";
+import momentHenna from "@/assets/moment-henna.jpg.asset.json";
+import momentDance from "@/assets/moment-dance.jpg.asset.json";
+import momentOldCity from "@/assets/moment-old-city.jpg.asset.json";
+import momentPigeons from "@/assets/moment-pigeons.jpg.asset.json";
+import momentPavilion from "@/assets/moment-pavilion.jpg.asset.json";
 import evGeet from "@/assets/ev-geet.jpg.asset.json";
 import evMandap from "@/assets/ev-mandap.jpg.asset.json";
 import evMamera from "@/assets/ev-mamera.jpg.asset.json";
@@ -18,14 +24,6 @@ import evGarba from "@/assets/ev-garba.jpg.asset.json";
 import evJaan from "@/assets/ev-jaan.jpg.asset.json";
 import evHast from "@/assets/ev-hast.jpg.asset.json";
 import evBhojan from "@/assets/ev-bhojan.jpg.asset.json";
-import albumEmbrace from "@/assets/album-embrace.jpg.asset.json";
-import albumLakeside from "@/assets/album-lakeside.jpg.asset.json";
-import albumPalace from "@/assets/album-palace.jpg.asset.json";
-import albumPillars from "@/assets/album-pillars.jpg.asset.json";
-import albumLanes from "@/assets/album-lanes.jpg.asset.json";
-import albumVan from "@/assets/album-van.jpg.asset.json";
-import albumHilltop from "@/assets/album-hilltop.jpg.asset.json";
-import albumQuiet from "@/assets/album-quiet.jpg.asset.json";
 import song from "@/assets/mangal-rang.mp3.asset.json";
 
 /**
@@ -59,7 +57,7 @@ export const images = {
   ganeshaWide: ganeshaWide.url,
   skyline: skyline.url,
   couple: couple.url,
-  coupleAlt: "Pratham and Khushali embracing by the water",
+  coupleAlt: "Pratham and Khushali sharing a close embrace",
 };
 
 /** Song supplied by the family; starts when the invitation is opened. */
@@ -90,9 +88,10 @@ export const weddingDateShort = "24 · 01 · 2027";
 
 export const blessings = {
   invocation: "Shree Ganeshay Namah",
+  // Sanskrit stays in Devanagari in both languages; it is not transliterated or translated.
   verse: [
-    "Vakratunda Mahakaya Suryakoti Samaprabha,",
-    "Nirvighnam Kuru Me Deva Sarva-Karyeshu Sarvada.",
+    "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
+    "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
   ],
   deities: [
     "Shri Chamunda Maa",
@@ -273,16 +272,15 @@ export const family = {
   ],
 };
 
-/** Pre-wedding album pages supplied by the family (all portrait, 9:16). */
+/** The seven individual pre-wedding photographs supplied by the family (portrait, 2:3). */
 export const gallery = [
-  { src: albumEmbrace.url, alt: images.coupleAlt },
-  { src: albumLakeside.url, alt: "Pratham and Khushali by the lakeside" },
-  { src: albumPalace.url, alt: "Pratham and Khushali among the palace domes" },
-  { src: albumPillars.url, alt: "Pratham and Khushali beneath carved stone pillars" },
-  { src: albumLanes.url, alt: "Pratham and Khushali strolling through the old city lanes" },
-  { src: albumVan.url, alt: "Pratham and Khushali with a vintage van at dusk" },
-  { src: albumHilltop.url, alt: "Pratham and Khushali on a hilltop" },
-  { src: albumQuiet.url, alt: "Pratham and Khushali sharing a quiet moment" },
+  { src: momentTempleWalk.url, alt: "Pratham and Khushali walking beneath a carved temple arch" },
+  { src: couple.url, alt: images.coupleAlt },
+  { src: momentHenna.url, alt: "Pratham and Khushali holding hands, showing Khushali's henna and bangles" },
+  { src: momentDance.url, alt: "Pratham and Khushali dancing in a lakeside stone pavilion" },
+  { src: momentOldCity.url, alt: "Pratham and Khushali together in the old city" },
+  { src: momentPigeons.url, alt: "Pratham and Khushali by the lakeside as pigeons fly overhead" },
+  { src: momentPavilion.url, alt: "Pratham and Khushali twirling beneath a carved stone pavilion" },
 ];
 
 export type InvitationLanguage = "gu" | "en";
@@ -305,8 +303,8 @@ export const gujarati: Record<string, string> = {
   "Enter our celebration": "અમારી ઉજવણીમાં પધારો",
   "The Wedding Invitation": "લગ્નનું આમંત્રણ",
   "With the divine blessings of": "દિવ્ય આશીર્વાદ સાથે",
-  "Vakratunda Mahakaya Suryakoti Samaprabha,": "વક્રતુંડ મહાકાય સૂર્યકોટી સમપ્રભઃ ।",
-  "Nirvighnam Kuru Me Deva Sarva-Karyeshu Sarvada.": "નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥",
+  "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
+  "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥": "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
   "Shri Chamunda Maa": "શ્રી ચામુંડા માં", "Shri Mahadev": "શ્રી મહાદેવ", "Shri Surapura Dada": "શ્રી સુરાપુરા દાદા",
   "Shri Khodiyar Mataji": "શ્રી ખોડીયાર માતાજી", "Shri Vishwakarma": "શ્રી વિશ્વકર્મા",
   "Smt. Jyotiben": "શ્રી જ્યોતિબેન", "Late Milanbhai Jayantilal Kareliya": "સ્વ. મિલનભાઈ જયંતિલાલ કારેલીયા",

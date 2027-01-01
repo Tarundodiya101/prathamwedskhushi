@@ -29,6 +29,14 @@ describe("invitation languages", () => {
     expect(translateInvitation("Open Invitation", "gu")).toBe("આમંત્રણ ખોલો");
     expect(translateInvitation("Open Invitation", "en")).toBe("Open Invitation");
   });
+  it("keeps the Sanskrit verse in Devanagari in both languages", () => {
+    const verse = [
+      "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
+      "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+    ];
+    expect(localizeInvitation(blessings, "en").verse).toEqual(verse);
+    expect(localizeInvitation(blessings, "gu").verse).toEqual(verse);
+  });
   it("has a Gujarati rendering for every name and detail on the invitation", () => {
     const strings: string[] = [];
     const collect = (value: unknown): void => {

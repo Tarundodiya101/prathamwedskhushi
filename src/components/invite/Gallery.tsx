@@ -41,9 +41,9 @@ export function Gallery() {
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  width={1080}
+                  width={1280}
                   height={1920}
-                  className="aspect-[9/16] w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                  className="aspect-[2/3] w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                 />
               </span>
             </button>
