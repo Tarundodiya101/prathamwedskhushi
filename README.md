@@ -28,6 +28,8 @@ Then open the address printed in the terminal (normally http://localhost:8080).
   project runs locally they are fetched from the published site
   (`MEDIA_ORIGIN` in `vite.config.ts`), so an internet connection is needed and the site
   must stay published.
+- On another host such as Vercel the same media is fetched from the published site
+  (`vercel.json` and `src/server.ts`), so that site must stay published there too.
 - Other commands: `npm run build` (production build), `npm test` (tests).
 
 ## Built with

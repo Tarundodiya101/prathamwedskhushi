@@ -2,6 +2,19 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { MEDIA_ORIGIN, MEDIA_PATH } from "./lib/media-origin";
+
+// Off Lovable hosting nothing serves the media path, so send the browser to the
+// published Lovable site for it. On Lovable this code is never reached for media.
+function mediaRedirect(request: Request): Response | undefined {
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith(`${MEDIA_PATH}/`)) return undefined;
+  if (url.host === new URL(MEDIA_ORIGIN).host) return undefined;
+  return new Response(null, {
+    status: 302,
+    headers: { location: `${MEDIA_ORIGIN}${url.pathname}${url.search}` },
+  });
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -50,6 +63,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const media = mediaRedirect(request);
+      if (media) return media;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

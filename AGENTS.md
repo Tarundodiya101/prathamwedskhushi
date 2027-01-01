@@ -36,4 +36,4 @@ use the editor.
 
 - The sitemap derives public pages from the router via `src/lib/sitemap.ts`; every route declares its sitemap eligibility. Why: new pages stay synchronized without manual URL lists.
 
-- Local runs (outside Lovable) proxy `/__l5e/assets-v1/*` to the published site via `vite.config.ts`; keep media as CDN asset pointers rather than committing files. Why: media paths are relative and only Lovable serves them.
+- Off Lovable hosting, `/__l5e/assets-v1/*` is fetched from the published site named in `src/lib/media-origin.ts`: `vite.config.ts` proxies it locally, `vercel.json` rewrites it, and `src/server.ts` redirects it as a fallback; keep media as CDN asset pointers rather than committing files. Why: media paths are relative and only Lovable serves them.
