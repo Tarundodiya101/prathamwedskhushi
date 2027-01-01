@@ -33,3 +33,5 @@ use the editor.
 
 - All invitation wording, names, dates, events and image references live in `src/content/wedding.ts`; components read from it and never hard-code personal details. Why: details arrive piecemeal from the family and must change in one place. A `null` value renders a marked "to be announced" line.
 - Invitation translations remain in `src/content/wedding.ts` and are selected through `InvitationLanguageProvider`; preserve the same data in both languages. Why: one source of truth prevents details diverging between English and Gujarati.
+
+- The sitemap derives public pages from the router via `src/lib/sitemap.ts`; every route declares its sitemap eligibility. Why: new pages stay synchronized without manual URL lists.

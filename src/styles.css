@@ -34,7 +34,7 @@
 @theme inline {
   --font-display: "Bodoni Moda", "Times New Roman", serif;
   --font-label: "Bodoni Moda", "Times New Roman", serif;
-  --font-sans: "Lora", Georgia, serif;
+  --font-sans: "Bodoni Moda", "Times New Roman", serif;
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-maroon: var(--maroon);
@@ -88,6 +88,9 @@
 
 
 :root {
+  --font-display: "Bodoni Moda", "Times New Roman", serif;
+  --font-label: "Bodoni Moda", "Times New Roman", serif;
+  --font-sans: "Bodoni Moda", "Times New Roman", serif;
   --radius: 0.25rem;
   --ivory: oklch(0.972 0.016 82);
   --gold: oklch(0.7 0.115 78);
@@ -155,6 +158,7 @@
     color: var(--foreground);
     font-family: var(--font-display);
     font-size: 1.125rem;
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -238,9 +242,10 @@
 /* ---------- Language choice: a small pill in the corner ---------- */
 .language-switch { position: fixed; right: max(.6rem, env(safe-area-inset-right)); top: max(.6rem, env(safe-area-inset-top)); z-index: 80; display: flex; padding: 2px; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); border-radius: 2rem; background: color-mix(in oklab, var(--maroon-deep) 78%, transparent); backdrop-filter: blur(6px); }
 .language-switch button { padding: .12rem .5rem; border-radius: 1.5rem; font: 600 .66rem/1.5 "Noto Sans Gujarati", sans-serif; letter-spacing: .04em; color: var(--gold-soft); }
+.language-switch button[aria-label="English"] { font-family: var(--font-display); }
 .language-switch button[aria-pressed="true"] { background: var(--gold-soft); color: var(--maroon-deep); }
 .music-toggle { position: fixed; right: max(.6rem, env(safe-area-inset-right)); bottom: max(.8rem, env(safe-area-inset-bottom)); z-index: 80; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid color-mix(in oklab, var(--gold) 70%, transparent); border-radius: 50%; background: color-mix(in oklab, var(--maroon-deep) 82%, transparent); color: var(--gold-soft); backdrop-filter: blur(6px); }
-.invitation-language[lang="gu"] { --font-display: "Noto Serif Gujarati", serif; --font-label: "Noto Sans Gujarati", sans-serif; --font-sans: "Noto Sans Gujarati", sans-serif; font-family: var(--font-display); }
+.invitation-language[lang="gu"] { --font-display: "Noto Serif Gujarati", serif; --font-label: "Noto Serif Gujarati", serif; --font-sans: "Noto Serif Gujarati", serif; font-family: var(--font-display); }
 .invitation-language[lang="gu"] .label-caps { letter-spacing: .035em; font-size: .85rem; line-height: 1.9; }
 .invitation-language[lang="gu"] h2, .invitation-language[lang="gu"] h3 { line-height: 1.65; }
 .invitation-language[lang="gu"] .italic { font-style: normal; }
@@ -318,8 +323,6 @@
 
 /* ---------- Temple dressing on every page ---------- */
 .page-surface {
-  --font-display: "Bodoni Moda", "Times New Roman", serif;
-  --font-sans: "Lora", Georgia, serif;
   --foreground: var(--royal-text);
   --muted-foreground: var(--royal-muted);
   --gold: var(--royal-gold);
@@ -333,7 +336,9 @@
   background-image: radial-gradient(ellipse at 50% 0, var(--royal-velvet-glow), transparent 65%), repeating-linear-gradient(45deg, color-mix(in oklab, var(--royal-gold) 5%, transparent) 0 1px, transparent 1px 32px), repeating-linear-gradient(-45deg, color-mix(in oklab, var(--royal-gold) 5%, transparent) 0 1px, transparent 1px 32px);
 }
 .page-surface .text-maroon { color: var(--royal-ink); }
-.page-surface .font-display { font-family: var(--font-display); }
+.font-display { font-family: var(--font-display); }
+.font-sans { font-family: var(--font-sans); }
+button, input, select, textarea { font-family: inherit; }
 .page-surface .card-frame, .page-surface .bg-card {
   --foreground: var(--royal-paper-text);
   --muted-foreground: var(--royal-paper-muted);
@@ -353,7 +358,7 @@
 .page-surface h2, .page-surface h3 { font-weight: 600; letter-spacing: -.025em; }
 .page-surface .couple-details { line-height: 1.65; }
 .page-surface a.bg-maroon { border: 1px solid var(--royal-gold); border-radius: .4rem; }
-.invitation-language[lang="gu"] .page-surface { --font-display: "Noto Serif Gujarati", serif; --font-sans: "Noto Sans Gujarati", sans-serif; }
+.invitation-language[lang="gu"] .page-surface { --font-display: "Noto Serif Gujarati", serif; --font-sans: "Noto Serif Gujarati", serif; }
 .invitation-language[lang="gu"] .page-surface h2, .invitation-language[lang="gu"] .page-surface h3 { letter-spacing: 0; }
 @keyframes toran-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 .toran { --k: 1; position: absolute; inset: 0 0 auto 0; z-index: 2; display: flex; justify-content: space-between; padding: 0 4%; height: 0; pointer-events: none; }

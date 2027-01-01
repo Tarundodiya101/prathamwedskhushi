@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Volume2, VolumeX } from "lucide-react";
-import { couple_, images, music, venue } from "@/content/wedding";
+import { couple_, images, music, seo, venue } from "@/content/wedding";
 import { InvitationLanguageProvider, useInvitation } from "@/components/invite/Language";
 import { CoupleCard } from "@/components/invite/CoupleCard";
 import { Countdown } from "@/components/invite/Countdown";
@@ -14,21 +14,40 @@ import { Gallery } from "@/components/invite/Gallery";
 import { ScratchReveal } from "@/components/invite/ScratchReveal";
 import { Closing, JoinUsCard, VenueSection } from "@/components/invite/VenueClosing";
 
-const title = "Pratham & Khushali · Wedding Invitation · 24 January 2027";
-const description =
-  "With the blessings of our families, you are invited to the wedding of Pratham Milanbhai Kareliya and Khushali Chimanbhai Parmar on 24 January 2027 at Crystal Palace Farm, Mota Varachha, Surat.";
-
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { title: seo.title },
+      { name: "description", content: seo.description },
+      { property: "og:title", content: seo.title },
+      { property: "og:description", content: seo.description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: seo.url },
+      { property: "og:image", content: new URL(seo.shareImage, seo.url).href },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: seo.shareAlt },
+      { name: "twitter:title", content: seo.title },
+      { name: "twitter:description", content: seo.description },
+      { name: "twitter:image", content: new URL(seo.shareImage, seo.url).href },
+      { name: "twitter:image:alt", content: seo.shareAlt },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: seo.title,
+        description: seo.description,
+        url: seo.url,
+        image: new URL(seo.shareImage, seo.url).href,
+        inLanguage: ["en", "gu"],
+      }),
+    }],
     links: [
+      { rel: "canonical", href: seo.url },
       { rel: "preload", as: "image", href: images.entrancePoster, fetchPriority: "high" },
     ],
   }),

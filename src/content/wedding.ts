@@ -16,7 +16,9 @@ import momentHenna from "@/assets/moment-henna.jpg.asset.json";
 import momentDance from "@/assets/moment-dance.jpg.asset.json";
 import momentOldCity from "@/assets/moment-old-city.jpg.asset.json";
 import momentPigeons from "@/assets/moment-pigeons.jpg.asset.json";
-import momentPavilion from "@/assets/moment-pavilion.jpg.asset.json";
+import momentFlowingDupatta from "@/assets/moment-flowing-dupatta.jpg.asset.json";
+import momentDesertEmbrace from "@/assets/moment-desert-embrace.jpg.asset.json";
+import shareImage from "@/assets/wedding-share.jpg.asset.json";
 import evGeet from "@/assets/ev-geet.jpg.asset.json";
 import evMandap from "@/assets/ev-mandap.jpg.asset.json";
 import evMamera from "@/assets/ev-mamera.jpg.asset.json";
@@ -252,16 +254,24 @@ export const family = {
   ],
 };
 
-/** The seven individual pre-wedding photographs supplied by the family (portrait, 2:3). */
+/** Unique gallery photographs; the couple-card portrait is not repeated here. */
 export const gallery = [
   { src: momentTempleWalk.url, alt: "Pratham and Khushali walking beneath a carved temple arch" },
-  { src: couple.url, alt: images.coupleAlt },
+  { src: momentFlowingDupatta.url, alt: "Pratham and Khushali holding hands with a flowing pink dupatta" },
   { src: momentHenna.url, alt: "Pratham and Khushali holding hands, showing Khushali's henna and bangles" },
   { src: momentDance.url, alt: "Pratham and Khushali dancing in a lakeside stone pavilion" },
   { src: momentOldCity.url, alt: "Pratham and Khushali together in the old city" },
   { src: momentPigeons.url, alt: "Pratham and Khushali by the lakeside as pigeons fly overhead" },
-  { src: momentPavilion.url, alt: "Pratham and Khushali twirling beneath a carved stone pavilion" },
+  { src: momentDesertEmbrace.url, alt: "Pratham and Khushali sharing a smile in the desert" },
 ];
+
+export const seo = {
+  title: "Pratham & Khushali · Wedding Invitation · 24 January 2027",
+  description: "Join Pratham Kareliya and Khushali Parmar for their wedding on 24 January 2027 at Crystal Palace Farm, Mota Varachha, Surat. View ceremonies, family blessings, photos and venue directions.",
+  url: "https://prathamwedskhushi.lovable.app/",
+  shareImage: shareImage.url,
+  shareAlt: "Pratham and Khushali sharing a smile",
+};
 
 export type InvitationLanguage = "gu" | "en";
 export const defaultLanguage: InvitationLanguage = "en";
@@ -334,6 +344,8 @@ export const gujarati: Record<string, string> = {
   "do grace our dear brother's wedding,": "આપ પધારશો અમારા ભાઈના લગ્નમાં",
   "and our hearts will overflow with happiness.": "તો ખુશીથી હૈયું હરખાઈ જશે.....",
   "Shreya, Yuvraj, Dev, Rajvi, Devangi, Dhyani, Miha, Parth, Shivansh": "શ્રેયા, યુવરાજ, દેવ, રાજવી, દેવાંગી, ધ્યાનિ, મિહા, પાર્થ, શિવાંશ",
+  "Pratham and Khushali holding hands with a flowing pink dupatta": "લહેરાતા ગુલાબી દુપટ્ટા સાથે હાથમાં હાથ ધરતા પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali sharing a smile in the desert": "રણમાં હસતાં પ્રથમ અને ખુશાલી",
   "Moments to Treasure": "યાદોના અમૂલ્ય પળો", "Gallery": "અમારી યાદો",
   "Pratham and Khushali embracing by the water": "જળકિનારે એકબીજાને ભેટતા પ્રથમ અને ખુશાલી",
   "Pratham and Khushali by the lakeside": "તળાવના કિનારે પ્રથમ અને ખુશાલી",

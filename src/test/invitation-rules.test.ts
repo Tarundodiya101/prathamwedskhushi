@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { timeUntil } from "@/lib/countdown";
-import { blessings, defaultLanguage, events, family, gujarati, notes, translateInvitation, localizeInvitation, couple_, venue, weddingMoment } from "@/content/wedding";
+import { blessings, defaultLanguage, events, family, gujarati, notes, translateInvitation, localizeInvitation, couple_, venue, weddingMoment, gallery, images } from "@/content/wedding";
 
 describe("countdown", () => {
   it("counts down to Hast Melap, 8:00 PM IST on 24 January 2027", () => {
@@ -50,5 +50,13 @@ describe("invitation languages", () => {
     };
     collect([blessings, couple_, events, family, notes, venue.name, venue.address]);
     expect(strings.filter((text) => !(text in gujarati))).toEqual([]);
+  });
+});
+
+
+describe("invitation photos", () => {
+  it("keeps gallery photos unique and does not repeat the couple-card portrait", () => {
+    expect(new Set(gallery.map((photo) => photo.src)).size).toBe(gallery.length);
+    expect(gallery.some((photo) => photo.src === images.couple)).toBe(false);
   });
 });
