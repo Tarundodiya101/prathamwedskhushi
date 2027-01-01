@@ -12,7 +12,8 @@ import entranceFinal from "@/assets/ram-seated-final-4k.jpg.asset.json";
 import skyline from "@/assets/skyline.webp.asset.json";
 import couple from "@/assets/moment-embrace.jpg.asset.json";
 import momentTempleWalk from "@/assets/moment-temple-walk.jpg.asset.json";
-import momentHenna from "@/assets/moment-henna.jpg.asset.json";
+import momentComingSoon from "@/assets/moment-coming-soon.jpg.asset.json";
+import momentNightEmbrace from "@/assets/moment-night-embrace.jpg.asset.json";
 import momentDance from "@/assets/moment-dance.jpg.asset.json";
 import momentOldCity from "@/assets/moment-old-city.jpg.asset.json";
 import momentPigeons from "@/assets/moment-pigeons.jpg.asset.json";
@@ -258,7 +259,8 @@ export const family = {
 export const gallery = [
   { src: momentTempleWalk.url, alt: "Pratham and Khushali walking beneath a carved temple arch" },
   { src: momentFlowingDupatta.url, alt: "Pratham and Khushali holding hands with a flowing pink dupatta" },
-  { src: momentHenna.url, alt: "Pratham and Khushali holding hands, showing Khushali's henna and bangles" },
+  { src: momentComingSoon.url, alt: "Pratham and Khushali in a close portrait with Coming Soon lettering", fit: "contain" },
+  { src: momentNightEmbrace.url, alt: "Pratham and Khushali embracing beneath a warm light at night" },
   { src: momentDance.url, alt: "Pratham and Khushali dancing in a lakeside stone pavilion" },
   { src: momentOldCity.url, alt: "Pratham and Khushali together in the old city" },
   { src: momentPigeons.url, alt: "Pratham and Khushali by the lakeside as pigeons fly overhead" },
@@ -346,6 +348,8 @@ export const gujarati: Record<string, string> = {
   "Shreya, Yuvraj, Dev, Rajvi, Devangi, Dhyani, Miha, Parth, Shivansh": "શ્રેયા, યુવરાજ, દેવ, રાજવી, દેવાંગી, ધ્યાનિ, મિહા, પાર્થ, શિવાંશ",
   "Pratham and Khushali holding hands with a flowing pink dupatta": "લહેરાતા ગુલાબી દુપટ્ટા સાથે હાથમાં હાથ ધરતા પ્રથમ અને ખુશાલી",
   "Pratham and Khushali sharing a smile in the desert": "રણમાં હસતાં પ્રથમ અને ખુશાલી",
+  "Pratham and Khushali in a close portrait with Coming Soon lettering": "કમિંગ સૂન લખાણ સાથે પ્રથમ અને ખુશાલીનો નજીકનો ફોટો",
+  "Pratham and Khushali embracing beneath a warm light at night": "રાત્રે સોનેરી પ્રકાશમાં એકબીજાને ભેટતા પ્રથમ અને ખુશાલી",
   "Moments to Treasure": "યાદોના અમૂલ્ય પળો", "Gallery": "અમારી યાદો",
   "Pratham and Khushali embracing by the water": "જળકિનારે એકબીજાને ભેટતા પ્રથમ અને ખુશાલી",
   "Pratham and Khushali by the lakeside": "તળાવના કિનારે પ્રથમ અને ખુશાલી",

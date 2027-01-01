@@ -43,7 +43,7 @@ export function Gallery() {
                   loading="lazy"
                   width={1280}
                   height={1920}
-                  className="aspect-[2/3] w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                  className={`aspect-[2/3] w-full transition-transform duration-1000 ease-out ${"fit" in item && item.fit === "contain" ? "object-contain" : "object-cover group-hover:scale-105"}`}
                 />
               </span>
             </button>
