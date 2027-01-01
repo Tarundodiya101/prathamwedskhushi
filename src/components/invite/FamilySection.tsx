@@ -40,16 +40,6 @@ export function FamilySection() {
         ))}
       </div>
 
-      <Reveal className="card-frame mt-6 px-6 py-8 text-center sm:px-10">
-        <p className="label-caps text-gold">{family.elders.subtitle}</p>
-        <h3 className="mt-2 font-display text-2xl font-medium text-maroon">{family.elders.title}</h3>
-        <ul className="mt-4 grid gap-x-8 gap-y-1.5 text-lg leading-snug sm:grid-cols-2">
-          {family.elders.names.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-      </Reveal>
-
       <Reveal className="mx-auto mt-14 max-w-xl text-center">
         <p className="label-caps text-gold">{t("Tahuko \u00b7 A Sweet Little Call")}</p>
         <div className="mt-6 space-y-6">

@@ -95,7 +95,7 @@ function Index() {
           <Reveal className="text-center">
             <Crest className="mx-auto h-9 w-14" />
             <p className="mt-5 font-display text-3xl italic text-maroon">{blessings.invocation}</p>
-            <div className="mt-5 space-y-1 text-xl italic text-foreground">
+            <div className="sanskrit-verse mt-5 space-y-1 text-xl text-foreground">
               {blessings.verse.map((line) => (
                 <p key={line}>{line}</p>
               ))}

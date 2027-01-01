@@ -32,9 +32,9 @@
  */
 
 @theme inline {
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
-  --font-label: "Cinzel", "Cormorant Garamond", serif;
-  --font-sans: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Bodoni Moda", "Times New Roman", serif;
+  --font-label: "Bodoni Moda", "Times New Roman", serif;
+  --font-sans: "Lora", Georgia, serif;
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-maroon: var(--maroon);
@@ -318,8 +318,8 @@
 
 /* ---------- Temple dressing on every page ---------- */
 .page-surface {
-  --font-display: "Lora", Georgia, serif;
-  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-display: "Bodoni Moda", "Times New Roman", serif;
+  --font-sans: "Lora", Georgia, serif;
   --foreground: var(--royal-text);
   --muted-foreground: var(--royal-muted);
   --gold: var(--royal-gold);
@@ -349,6 +349,7 @@
   box-shadow: 0 2px 0 var(--royal-gold), 0 18px 45px -14px color-mix(in oklab, var(--night) 70%, transparent);
 }
 .page-surface .label-caps { font-weight: 600; letter-spacing: .13em; line-height: 1.7; }
+.sanskrit-verse { font-family: "Noto Serif Devanagari", "Noto Serif Gujarati", serif; font-style: normal; }
 .page-surface h2, .page-surface h3 { font-weight: 600; letter-spacing: -.025em; }
 .page-surface .couple-details { line-height: 1.65; }
 .page-surface a.bg-maroon { border: 1px solid var(--royal-gold); border-radius: .4rem; }

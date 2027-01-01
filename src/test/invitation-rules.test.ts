@@ -37,6 +37,10 @@ describe("invitation languages", () => {
     expect(localizeInvitation(blessings, "en").verse).toEqual(verse);
     expect(localizeInvitation(blessings, "gu").verse).toEqual(verse);
   });
+  it("does not include the removed Snehadhin family block", () => {
+    expect("elders" in family).toBe(false);
+    expect(JSON.stringify(family)).not.toContain("With Affection");
+  });
   it("has a Gujarati rendering for every name and detail on the invitation", () => {
     const strings: string[] = [];
     const collect = (value: unknown): void => {

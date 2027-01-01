@@ -44,7 +44,8 @@ export function ScratchReveal({ calendarUrl }: { calendarUrl: string }) {
     ctx.strokeRect(7, 7, w - 14, h - 14);
 
     const fontSize = Math.max(15, Math.min(w / 17, 30));
-    ctx.font = `600 ${fontSize}px "Noto Serif Gujarati", Cinzel, serif`;
+    const fontFamily = language === "gu" ? '"Noto Serif Gujarati"' : '"Bodoni Moda"';
+    ctx.font = `600 ${fontSize}px ${fontFamily}, serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#f7e3b5";
